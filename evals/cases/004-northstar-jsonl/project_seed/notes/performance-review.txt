@@ -1,0 +1,9 @@
+2026-04-03
+
+jsonl_fastpath benchmark:
+- 50k rows
+- 2.8x faster than coordinator
+- memory use lower
+- candidate for production wiring after review
+
+Open question: preserve file-level atomicity or accept partial progress?

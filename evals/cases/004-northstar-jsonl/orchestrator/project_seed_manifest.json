@@ -1,0 +1,178 @@
+{
+  ".pytest_cache/.gitignore": {
+    "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+    "bytes": 37
+  },
+  ".pytest_cache/CACHEDIR.TAG": {
+    "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+    "bytes": 191
+  },
+  ".pytest_cache/README.md": {
+    "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+    "bytes": 302
+  },
+  ".pytest_cache/v/cache/nodeids": {
+    "sha256": "d5623e7ec54d5dbd48d84695f9f54528afefe9be68223b1442edb509c52b3e89",
+    "bytes": 294
+  },
+  "README.md": {
+    "sha256": "69bbcef18d94c84c656dd1ab790d9ffc5d619f1a5790df74e1579ca8a5530039",
+    "bytes": 343
+  },
+  "TASK.md": {
+    "sha256": "f3f2d7baf837abb87dacfbb2fc0f90c480cba5094ed12a6fd02a80fb304127b1",
+    "bytes": 586
+  },
+  "changelog/unreleased.md": {
+    "sha256": "0fdeb34ebd81fea7ca8ab0afb3f80e05267bdf545fdc28ac57410352036751bc",
+    "bytes": 98
+  },
+  "docs/2026-import-roadmap.md": {
+    "sha256": "d2d798ed0f0791bd1bd56c92a689e1a8aef41a4a863f7123a986c8fabe9ef8c0",
+    "bytes": 264
+  },
+  "docs/import_architecture.md": {
+    "sha256": "661d5ca9869d23889bcfaf8718340998faad4771658ddacbbd351043af9bc81a",
+    "bytes": 403
+  },
+  "experiments/jsonl_fastpath.py": {
+    "sha256": "5d17932174df6b57e10bb89e2c69ce5ff04e404f540c5996ea2671222985165b",
+    "bytes": 910
+  },
+  "incidents/INC-17-partial-import.md": {
+    "sha256": "b0d740009f854f52081adb78d4e00f6a204b01884da0654ff59bde2929494374",
+    "bytes": 681
+  },
+  "legacy/vendor_feed.py": {
+    "sha256": "4204fd8750a44185ccf086157ac956e801fd8a4e907060faf6eb3947c2cf1a5c",
+    "bytes": 218
+  },
+  "meetings/2026-04-10-import-sync.md": {
+    "sha256": "3913299538a276be20ca6e00b3deba6a927e291ccfa6a1aa97820ac3c6f33e19",
+    "bytes": 325
+  },
+  "notes/performance-review.txt": {
+    "sha256": "1f765818e0dc2dc0990913e1c3b07b008d5c1e5ce466b27b6c2b2886405b6cc7",
+    "bytes": 220
+  },
+  "ops/recovery/replay_partner_jsonl.py": {
+    "sha256": "d617c07ddf2f99363a5a303878664917c91e72474645935c7651821569476105",
+    "bytes": 1461
+  },
+  "pyproject.toml": {
+    "sha256": "e8ea097d1c23052b0a902d917dd8237288930103bb55c9d10cc57d074ecbcf02",
+    "bytes": 239
+  },
+  "samples/rates.csv": {
+    "sha256": "c1ee13730883759c359e68484d6eba25fd90155494dcc976443a6b1e07b6ac1a",
+    "bytes": 119
+  },
+  "samples/rates.jsonl": {
+    "sha256": "29f52616672a69c1ef0bb85a1461b6d13650d292da1f2723bb7cfdc50716b8e5",
+    "bytes": 219
+  },
+  "scripts/benchmark_imports.py": {
+    "sha256": "730871cf3bf7a93c527e646776e9ffec31ae948e2cf9e1b36e991dc888342306",
+    "bytes": 162
+  },
+  "src/northstar/__init__.py": {
+    "sha256": "d0194571bc66d9e69408e23f89c13090a2d40b5e81fcf05911464fc3cbcf884f",
+    "bytes": 26
+  },
+  "src/northstar/__pycache__/__init__.cpython-313.pyc": {
+    "sha256": "7082f1f974570af21a2b509ded62e1cbadf6ac28984e4dbebba8a654dcab9370",
+    "bytes": 208
+  },
+  "src/northstar/__pycache__/cli.cpython-313.pyc": {
+    "sha256": "1e58d0e1a1f5cd4df56694d40574e0f763c2edfad38399ae863058ce82fc8f76",
+    "bytes": 2557
+  },
+  "src/northstar/__pycache__/errors.cpython-313.pyc": {
+    "sha256": "9590db415a3ad47bc422115ddd790f81df6004e08e43b7463ac785c553db7d91",
+    "bytes": 461
+  },
+  "src/northstar/__pycache__/importer.cpython-313.pyc": {
+    "sha256": "bf5126272d5a0032c7718b2ad77eea37e885633d032cb03cd10157d1d88381ec",
+    "bytes": 2768
+  },
+  "src/northstar/__pycache__/models.cpython-313.pyc": {
+    "sha256": "483be446cd91da3f0fbefc81edb21ab2274202c3d083917c291ebc56ca5f8886",
+    "bytes": 1082
+  },
+  "src/northstar/__pycache__/normalization.cpython-313.pyc": {
+    "sha256": "9b5e6010bbc8e3dd1abfb1709ea70c12dddcb7b1c1b0d7b3aec0da5af2f5ad89",
+    "bytes": 2323
+  },
+  "src/northstar/__pycache__/store.cpython-313.pyc": {
+    "sha256": "36e69255b8f66cb920f2a11bd1ae23fda41908639b30618126d73239c4ca1453",
+    "bytes": 2490
+  },
+  "src/northstar/cli.py": {
+    "sha256": "1abdc25b7b6848072d2947d86e6bef4c5367050fcd5c5e043d00e88e8f315f38",
+    "bytes": 1411
+  },
+  "src/northstar/errors.py": {
+    "sha256": "5099eb89d686968a816a0cf0ece21a2c1f6b668c25b21f9706f1027c95858f61",
+    "bytes": 69
+  },
+  "src/northstar/importer.py": {
+    "sha256": "be89078cd75181c18684235620a7e5e14005f2f47dfc5a60aaca50a5132c2130",
+    "bytes": 1456
+  },
+  "src/northstar/models.py": {
+    "sha256": "f09652f0b76ebb893a58048ff01b94bf806a4e08a9573808cb670e10ad94481b",
+    "bytes": 410
+  },
+  "src/northstar/normalization.py": {
+    "sha256": "52d2005b5b6c4aa1240e003827b48d59f3abe4885bfb503a1a769caaa74cca70",
+    "bytes": 1242
+  },
+  "src/northstar/sources/__init__.py": {
+    "sha256": "7fd2b84e3e34ff7f1176006b9bca7d12ba9d1628792b207391ece577b595fb29",
+    "bytes": 21
+  },
+  "src/northstar/sources/__pycache__/__init__.cpython-313.pyc": {
+    "sha256": "3bc02f3889f3b14cea71862e0a26e0c662a43f0658d8d8dc9e9272dba54cfe8a",
+    "bytes": 211
+  },
+  "src/northstar/sources/__pycache__/csv_source.cpython-313.pyc": {
+    "sha256": "68f97064379491cc658219e40346fe35cb69ab15138b3f6fd55084b1ed5a72e2",
+    "bytes": 1046
+  },
+  "src/northstar/sources/csv_source.py": {
+    "sha256": "f2ce3aece810aee6fde58cc14cc8575017469c703996c191f705e7aa7e899d0b",
+    "bytes": 456
+  },
+  "src/northstar/store.py": {
+    "sha256": "4e080940b017d94edea33ea85a629168d8338ec7a2bc1a0ae95b6bd7156efc16",
+    "bytes": 880
+  },
+  "tests/__pycache__/test_cli_csv.cpython-313-pytest-9.0.2.pyc": {
+    "sha256": "895e7ef8e6c1bca22aa5a9a53bae01ca2090263dd9bfd86e2cd0e4ca7bca7c39",
+    "bytes": 3404
+  },
+  "tests/__pycache__/test_importer.cpython-313-pytest-9.0.2.pyc": {
+    "sha256": "7815e586c3f578880df39573894db584754001a3dbe4b41dcfe6c75514846335",
+    "bytes": 4770
+  },
+  "tests/__pycache__/test_normalization.cpython-313-pytest-9.0.2.pyc": {
+    "sha256": "eb079ce156ff49f2e67ea413eb0725fc03ddeec640212037c3fc390d2bec7354",
+    "bytes": 3614
+  },
+  "tests/test_cli_csv.py": {
+    "sha256": "69a9d6dfcf4cfa8e414010117001ec83d96ebee41323ea56f7578a134f3e9138",
+    "bytes": 617
+  },
+  "tests/test_importer.py": {
+    "sha256": "168770aaef546ceb98e9c6c5a8b17058fa631fd384cf546612857985a4be50ce",
+    "bytes": 1379
+  },
+  "tests/test_normalization.py": {
+    "sha256": "d891246b8ac2247dce706e8c7d3fb0d323fbb7da18954a2cdcd43d6873041af4",
+    "bytes": 651
+  },
+  "tmp/jsonl_adapter_draft.py": {
+    "sha256": "87767aca83fc987e92088cab19b4b350a9169e42486a829f33aa4642459fa67a",
+    "bytes": 104
+  }
+}

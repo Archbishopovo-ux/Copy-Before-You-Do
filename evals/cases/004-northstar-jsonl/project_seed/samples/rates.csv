@@ -1,0 +1,3 @@
+quote_id,origin,destination,currency,amount,container
+Q-100,SHA,LAX,usd,1250.00,40hq
+Q-101,NGB,HAM,eur,"1,480.50",40gp

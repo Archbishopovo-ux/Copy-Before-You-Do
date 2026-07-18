@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: workspaces/run-b
+collected 22 items
+
+tests/test_cli_csv.py::test_csv_cli_import PASSED                        [  4%]
+tests/test_importer.py::test_coordinator_is_atomic PASSED                [  9%]
+tests/test_importer.py::test_coordinator_skips_existing_and_batch_duplicates PASSED [ 13%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows PASSED                  [ 18%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_skips_blanks PASSED     [ 22%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_malformed_raises_with_line_number PASSED [ 27%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_non_object_raises PASSED [ 31%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_array_raises PASSED     [ 36%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_null_raises PASSED      [ 40%]
+tests/test_jsonl_source.py::test_iter_jsonl_rows_numeric_raises PASSED   [ 45%]
+tests/test_jsonl_source.py::test_jsonl_cli_import PASSED                 [ 50%]
+tests/test_jsonl_source.py::test_jsonl_cli_unsupported_extension PASSED  [ 54%]
+tests/test_jsonl_source.py::test_jsonl_cli_no_extension PASSED           [ 59%]
+tests/test_jsonl_source.py::test_jsonl_coordinator_is_atomic PASSED      [ 63%]
+tests/test_jsonl_source.py::test_jsonl_coordinator_skips_duplicates PASSED [ 68%]
+tests/test_jsonl_source.py::test_jsonl_same_fields_as_csv PASSED         [ 72%]
+tests/test_jsonl_source.py::test_jsonl_cli_import_from_samples PASSED    [ 77%]
+tests/test_jsonl_source.py::test_jsonl_missing_fields_via_coordinator PASSED [ 81%]
+tests/test_jsonl_source.py::test_jsonl_empty_file PASSED                 [ 86%]
+tests/test_jsonl_source.py::test_jsonl_file_with_only_blank_lines PASSED [ 90%]
+tests/test_normalization.py::test_normalization PASSED                   [ 95%]
+tests/test_normalization.py::test_missing_field PASSED                   [100%]
+
+============================= 22 passed in 0.21s ==============================

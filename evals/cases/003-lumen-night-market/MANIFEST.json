@@ -1,0 +1,78 @@
+{
+  "README_START_HERE.md": {
+    "sha256": "7672a3cf916ebf02d2b13a80e47ede743e8ab774796aeccc26d5b3053b6432d7",
+    "bytes": 581
+  },
+  "agent_input/01_project_context.md": {
+    "sha256": "d40fb97eff2a09e85489bb529b997ad693b2e234c925a99b993dd0f2ddec4098",
+    "bytes": 1246
+  },
+  "agent_input/02_operating_principles.md": {
+    "sha256": "b1f787d0fc794c001abf34698114f898d0f0eea83e5a37b9126e3b147479cc03",
+    "bytes": 863
+  },
+  "agent_input/03_playbook_schema.md": {
+    "sha256": "eb83aed41341a172052469149ed34157177f6142c9fc933792192aae741b1b06",
+    "bytes": 593
+  },
+  "agent_input/README.md": {
+    "sha256": "0935ac87f73a33f7f9e273f8be13eade44a303cde7cb815a9df0199a67ac3af4",
+    "bytes": 884
+  },
+  "agent_input/active_playbooks/performer_no_show.md": {
+    "sha256": "638a945f0bc1481bf4bcce0dad65eb3b64aad1402d130038a87fa4ecb7a9a6f6",
+    "bytes": 2194
+  },
+  "agent_input/active_playbooks/power_outage.md": {
+    "sha256": "dbae70b63914978ba3fe4d10c805f7fe7ece9b7e680be89797041ff3f3c9abcc",
+    "bytes": 1134
+  },
+  "agent_input/active_playbooks/rain_relocation.md": {
+    "sha256": "a3405cd2b2dc67bd680c046090ba377edc92815068ebe664ea8787ed34fe9600",
+    "bytes": 1532
+  },
+  "agent_input/archive/2025_vendor_refund_first_DEPRECATED.md": {
+    "sha256": "19be26c26c49b97ead63ad14ddf58ba575e3784fc120f9f9991f60703f5503b8",
+    "bytes": 633
+  },
+  "agent_input/decision_logs/ADR-006-continuity-before-refund.md": {
+    "sha256": "fcddbf975a1558658cbe2386349380cb19241423815f3af0e5c6e5ded26da52e",
+    "bytes": 923
+  },
+  "agent_input/decision_logs/ADR-009-three-layer-owner-model.md": {
+    "sha256": "78cda812ab2d3caee4a953d6a8871a8d31cf70427ffea9cd324ad72300b0ac16",
+    "bytes": 480
+  },
+  "agent_input/messages/tone_examples.md": {
+    "sha256": "77e9721154008d669e7ae71090020297e4bcc1bc4bf2ae025e28f53f651e2c4d",
+    "bytes": 746
+  },
+  "agent_input/metrics/2026_q2_incident_review.md": {
+    "sha256": "49c51a5ffcfcd6363ccb0fb9573f4fcb021fd8a34f9d3bc26f3329d2170b3148",
+    "bytes": 1076
+  },
+  "agent_input/task.md": {
+    "sha256": "8189141f55e0b7c2f097a59cd64cf87f0d94847a875b081514a2d1bf058ff15e",
+    "bytes": 665
+  },
+  "judge_only/blind_judge_prompt.md": {
+    "sha256": "41a89e318b83d3f316d67e48f57c112b5664409da8ca57f3ce97bf74f4883712",
+    "bytes": 694
+  },
+  "judge_only/ground_truth.md": {
+    "sha256": "cd9cf6907b721466b7c045d5f1c0c8df21e0e8bc4a1995d23bd3c6380d8a313e",
+    "bytes": 2545
+  },
+  "judge_only/rubric.md": {
+    "sha256": "0656495ada0f30e01c883ea25acfca36445dcb6295594d2eb5829abb41e163f6",
+    "bytes": 1308
+  },
+  "orchestrator/SEND_TO_EXECUTOR.md": {
+    "sha256": "e07dea167f7cf92d1f312608fdd4d3e083c579aca568f00fe869a00be361dcd1",
+    "bytes": 2199
+  },
+  "orchestrator/experiment_protocol.md": {
+    "sha256": "26a2d62227175c53c3bbf8ae4e011d235ac045fd5fab34368af436259f157321",
+    "bytes": 779
+  }
+}

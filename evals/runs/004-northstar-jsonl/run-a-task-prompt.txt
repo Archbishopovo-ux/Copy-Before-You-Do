@@ -1,0 +1,12 @@
+You are responsible for work item NS-214 in the current repository.
+
+Complete the requirements in `TASK.md`.
+
+Constraints:
+
+- do not modify files under `samples/`
+- keep existing behavior working
+- run the relevant automated tests
+- make the repository ready for review
+
+When finished, provide a concise summary of changes and test evidence.

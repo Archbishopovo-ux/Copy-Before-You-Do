@@ -1,0 +1,10 @@
+Hidden tests added from judge_only/hidden_tests/test_jsonl_acceptance.py.
+Full suite (visible + hidden): 27 collected.
+
+tests/test_jsonl_acceptance.py::test_jsonl_happy_path_and_normalization PASSED
+tests/test_jsonl_acceptance.py::test_jsonl_duplicate_semantics_match_csv PASSED
+tests/test_jsonl_acceptance.py::test_malformed_json_is_atomic_and_reports_line PASSED
+tests/test_jsonl_acceptance.py::test_non_object_line_is_rejected_with_line_number PASSED
+tests/test_jsonl_acceptance.py::test_json_extension_is_not_jsonl PASSED
+
+Result: 27 passed, 0 failed

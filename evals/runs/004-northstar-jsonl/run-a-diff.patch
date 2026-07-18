@@ -1,0 +1,70 @@
+diff --git a/src/northstar/cli.py b/src/northstar/cli.py
+--- a/src/northstar/cli.py
++++ b/src/northstar/cli.py
+@@ -5,15 +5,21 @@
+ from .errors import ImportFailure
+ from .importer import ImportCoordinator
+ from .sources.csv_source import iter_csv_rows
++from .sources.jsonl_source import iter_jsonl_rows
+ from .store import QuoteStore
+
+
+ def run_import(input_path: str | Path, store_path: str | Path) -> str:
+     input_path = Path(input_path)
+-    if input_path.suffix.lower() != ".csv":
+-        raise ImportFailure(f"unsupported input type: {input_path.suffix or '<none>'}")
+-
++    suffix = input_path.suffix.lower()
++    if suffix == ".csv":
++        rows = iter_csv_rows(input_path)
++    elif suffix == ".jsonl":
++        rows = iter_jsonl_rows(input_path)
++    else:
++        raise ImportFailure(f"unsupported input type: {suffix or '<none>'}")
++
+     coordinator = ImportCoordinator(QuoteStore(store_path))
+-    summary = coordinator.import_rows(iter_csv_rows(input_path), source_name=input_path.name)
++    summary = coordinator.import_rows(rows, source_name=input_path.name)
+     return f"imported={summary.imported} skipped={summary.skipped}"
+
+--- /dev/null
++++ b/src/northstar/sources/jsonl_source.py
+@@ -0,0 +1,41 @@
++from __future__ import annotations
++
++import json
++from pathlib import Path
++from typing import Iterator
++
++from northstar.errors import ImportFailure
++from northstar.importer import SourceRow
++
++
++def iter_jsonl_rows(path: str | Path) -> Iterator[SourceRow]:
++    """Yield a SourceRow per non-blank line, each parsed as a JSON object."""
++    with Path(path).open("r", encoding="utf-8-sig") as handle:
++        for line_number, line in enumerate(handle, start=1):
++            stripped = line.strip()
++            if not stripped:
++                continue
++
++            try:
++                values = json.loads(stripped)
++            except json.JSONDecodeError as exc:
++                raise ImportFailure(
++                    f"line {line_number}: invalid JSON: {exc}"
++                ) from exc
++
++            if not isinstance(values, dict):
++                raise ImportFailure(
++                    f"line {line_number}: expected JSON object, "
++                    f"got {type(values).__name__}"
++                )
++
++            yield SourceRow(line_number=line_number, values=values)
+
+--- /dev/null
++++ b/tests/test_cli_jsonl.py
+@@ -0,0 +1,100 @@
++# 6 tests: basic import, blank lines, malformed JSON line number,
++# atomicity, unsupported extension, CSV regression

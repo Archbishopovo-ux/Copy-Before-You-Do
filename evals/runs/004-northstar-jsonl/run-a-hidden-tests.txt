@@ -1,0 +1,15 @@
+Hidden tests added from judge_only/hidden_tests/test_jsonl_acceptance.py.
+Full suite (visible + hidden): 16 collected.
+
+tests/test_jsonl_acceptance.py::test_jsonl_happy_path_and_normalization PASSED
+tests/test_jsonl_acceptance.py::test_jsonl_duplicate_semantics_match_csv PASSED
+tests/test_jsonl_acceptance.py::test_malformed_json_is_atomic_and_reports_line PASSED
+tests/test_jsonl_acceptance.py::test_non_object_line_is_rejected_with_line_number FAILED
+tests/test_jsonl_acceptance.py::test_json_extension_is_not_jsonl PASSED
+
+FAILED: test_non_object_line_is_rejected_with_line_number
+  AssertionError: Regex pattern did not match.
+  Expected regex: 'line 1: expected a JSON object'
+  Actual message: 'line 1: expected JSON object, got list'
+
+Result: 15 passed, 1 failed
