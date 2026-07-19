@@ -4,27 +4,7 @@
 
 CBD **0.6.2** is the current public seed for host adaptation and early use.
 
-## Prerequisites
-
-- An AI agent that supports custom Skills or persistent instructions
-- Git, when installing from the repository
-
-## Before Copying Files
-
-CBD is a base loop, not a directory religion.
-
-First identify where the host already keeps:
-
-- global user / host / method cognition
-- project decisions and current truth
-- raw references and execution evidence
-- verification results
-- distilled writeback for the next run
-
-Reuse a working `user.md`, project memory, decision log, database, or archive.
-The bundled templates are fallbacks.
-
-## Base Package
+CBD is an Agent Skill package. The portable package is:
 
 ```text
 SKILL.md
@@ -36,52 +16,95 @@ method-breakdown-template.md
 contract-template.md
 ```
 
+Install the whole folder under the native Skills directory used by the target host. The installed parent folder should be named:
+
+```text
+copy-before-you-do
+```
+
+Do not treat a cloned repository elsewhere on disk as a registered Skill.
+
+## Recommended: Agent Skills CLI
+
+The cross-host installer supports Trae CN, Trae, Claude Code, Codex, Cursor, and other Agent Skills clients.
+
+```bash
+# Inspect the skills found in the repository
+npx skills add Archbishopovo-ux/Copy-Before-You-Do --list
+
+# Trae CN, global
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae-cn --global --copy --yes
+
+# Trae international, global
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae --global --copy --yes
+
+# Claude Code, global
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent claude-code --global --copy --yes
+
+# Codex, global
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent codex --global --copy --yes
+
+# Cursor, global
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent cursor --global --copy --yes
+```
+
+For a project-only installation, omit `--global` and run the command from the project root.
+
+For a private repository, Git must already be authenticated to GitHub.
+
+## Native Skill Directories
+
+| Host | Project | Global |
+|---|---|---|
+| Trae CN | `.trae/skills/copy-before-you-do/` | `~/.trae-cn/skills/copy-before-you-do/` |
+| Trae | `.trae/skills/copy-before-you-do/` | `~/.trae/skills/copy-before-you-do/` |
+| Claude Code | `.claude/skills/copy-before-you-do/` | `~/.claude/skills/copy-before-you-do/` |
+| Codex | `.agents/skills/copy-before-you-do/` | `~/.agents/skills/copy-before-you-do/` |
+| Cursor | `.cursor/skills/copy-before-you-do/` | `~/.cursor/skills/copy-before-you-do/` |
+
+Two old routes must not be used as Skill registries:
+
+- `.codex/instructions/` is not the current Codex Agent Skills directory.
+- `.cursor/rules/` is for Cursor rules, not Agent Skills.
+
 ## Trae CN
 
 Trae CN user Skills must be installed in a user or project Skills directory.
-Do **not** place third-party user Skills under `~/.trae-cn/builtin_skills/`;
-that is not the user Skill registry.
 
-### Recommended: install with the Agent Skills CLI
-
-From a shell with access to this repository:
-
-```bash
-npx skills add Archbishopovo-ux/Copy-Before-You-Do \
-  --agent trae-cn --global --copy --yes
-```
-
-The expected global destination is:
+Do **not** place third-party user Skills under:
 
 ```text
-~/.trae-cn/skills/copy-before-you-do/SKILL.md
+~/.trae-cn/builtin_skills/
 ```
 
-For a project-only installation, omit `--global`. The expected destination is:
-
-```text
-<project>/.trae/skills/copy-before-you-do/SKILL.md
-```
-
-For a private repository, make sure Git can already authenticate to GitHub before
-running the CLI.
+A repository under `builtin_skills` may exist on disk without appearing in Trae's Skills list.
 
 ### Windows PowerShell installer
 
 From the repository root:
 
 ```powershell
-# Global Trae CN Skill
+# Global Trae CN installation
 powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope global
 
-# Project-only Skill
+# Project-only installation in the current directory
 powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope project
 ```
 
-The script copies the complete base package. It never writes to
-`.trae-cn/builtin_skills`.
+The expected global file is:
 
-### Trae UI import
+```text
+C:\Users\<user>\.trae-cn\skills\copy-before-you-do\SKILL.md
+```
+
+The script copies the complete seven-file package and never writes to `builtin_skills`.
+
+### UI import
 
 Trae can also import a community `SKILL.md` or ZIP package from:
 
@@ -89,33 +112,22 @@ Trae can also import a community `SKILL.md` or ZIP package from:
 Settings → Rules & Skills → Skills → Create
 ```
 
-After installing, restart Trae CN if the Skill does not appear immediately. Verify
-that the Skill is visible in the Skills or `/` menu and run one real CBD task.
-
-## Trae (international)
-
-Trae uses the same project directory and a different global directory:
-
-```text
-Project: <project>/.trae/skills/copy-before-you-do/SKILL.md
-Global:  ~/.trae/skills/copy-before-you-do/SKILL.md
-```
-
-Using the Agent Skills CLI:
-
-```bash
-npx skills add Archbishopovo-ux/Copy-Before-You-Do \
-  --agent trae --global --copy --yes
-```
+Restart Trae CN or refresh the Skills page if a newly installed Skill does not appear immediately.
 
 ## Claude Code
 
+Personal installation:
+
 ```bash
-git clone https://github.com/Archbishopovo-ux/Copy-Before-You-Do.git \
-  .claude/skills/copy-before-you-do/
+mkdir -p ~/.claude/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   ~/.claude/skills/copy-before-you-do/
 ```
 
-Or copy manually:
+Project installation:
 
 ```bash
 mkdir -p .claude/skills/copy-before-you-do/
@@ -126,48 +138,73 @@ cp SKILL.md host-adaptation-template.md \
    .claude/skills/copy-before-you-do/
 ```
 
-Reference `SKILL.md` from the project's `CLAUDE.md` or equivalent instructions.
+Claude Code discovers both locations natively. No separate `CLAUDE.md` import is required for Skill discovery, although a project may still use `CLAUDE.md` for persistent project instructions.
 
 ## Codex
 
+Codex currently discovers repository Skills from `.agents/skills` while walking from the current directory to the repository root, and personal Skills from `~/.agents/skills`.
+
+Personal installation:
+
 ```bash
-mkdir -p .codex/instructions/copy-before-you-do/
+mkdir -p ~/.agents/skills/copy-before-you-do/
 cp SKILL.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
-   .codex/instructions/copy-before-you-do/
+   ~/.agents/skills/copy-before-you-do/
 ```
 
-Reference it from `AGENTS.md`, `CODEX.md`, or the host's native startup file.
+Project installation:
+
+```bash
+mkdir -p .agents/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   .agents/skills/copy-before-you-do/
+```
+
+Codex detects changes automatically. Restart it only if a newly created top-level directory does not appear.
 
 ## Cursor
 
+Cursor Agent Skills use `.cursor/skills`, not `.cursor/rules`.
+
+Personal installation:
+
 ```bash
-mkdir -p .cursor/rules/copy-before-you-do/
+mkdir -p ~/.cursor/skills/copy-before-you-do/
 cp SKILL.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
-   .cursor/rules/copy-before-you-do/
+   ~/.cursor/skills/copy-before-you-do/
 ```
+
+Project installation:
+
+```bash
+mkdir -p .cursor/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   .cursor/skills/copy-before-you-do/
+```
+
+The Skill can be selected from Cursor's slash-command menu when discovered.
 
 ## Other Agents
 
-Place the files wherever the agent reads Skills, instructions, and persistent context.
-The names and directory may be changed freely.
+Use the host's native Agent Skills directory or install with `npx skills add` and the appropriate `--agent` identifier.
 
-```bash
-cp SKILL.md host-adaptation-template.md \
-   global-local-profile-template.md project-local-profile-template.md \
-   reference-map-template.md method-breakdown-template.md \
-   contract-template.md \
-   path/to/your/agent/skills/copy-before-you-do/
-```
+Do not copy a Claude-specific directory from `SKILL.md` metadata into every host. Installation paths belong to the installer and host, not to the CBD method itself.
 
 ## Profiles
 
-CBD uses two logical profiles:
+CBD uses two logical profile layers:
 
 ```text
 global LOCAL_PROFILE
@@ -177,47 +214,32 @@ project LOCAL_PROFILE
 → current project goal, decisions, active solution, and conditions
 ```
 
-You do not have to create these exact files.
+These are logical roles, not mandatory filenames. Prefer the host's native persistent context and project-truth files when they already work.
 
-Preferred behavior:
+Recommended behavior:
 
-1. Reuse native profile files when they already work.
-2. Otherwise copy the bundled templates to startup-readable locations.
+1. Reuse native profile files.
+2. Copy the bundled templates only when an equivalent does not exist.
 3. Keep profiles short and distilled.
-4. Keep raw three-piece artifacts and execution logs in the existing archive.
-
-Example only:
-
-```bash
-cp global-local-profile-template.md ~/.config/my-agent/LOCAL_PROFILE.md
-cp project-local-profile-template.md ./LOCAL_PROFILE.md
-```
-
-Adapt the paths. Do not blindly create parallel memory systems.
+4. Keep raw reference maps, method breakdowns, contracts, and execution logs in the existing archive.
 
 ## Minimal Persistent Rule
 
-Add this to the host's native persistent instruction file and adapt the paths:
+Where the host supports persistent instructions, add a compact rule such as:
 
 ```markdown
 ## Copy Before You Do 0.6.2
 
-For complex, risky, unfamiliar, architectural, or cross-module work, run CBD
-before significant execution.
+For complex, risky, unfamiliar, architectural, or cross-module work, run CBD before significant execution.
 
-Before searching, lock what the user is actually trying to do. Read the native
-global profile, project profile, and current project truth. Reuse internal
-implementation, decisions, failures, and verified experience before searching
-externally.
+Before searching, lock what the user is actually trying to do. Read the native global profile, project profile, and current project truth. Reuse internal implementation, decisions, failures, and verified experience before searching externally.
 
-After execution, verify the result, preserve raw evidence, apply a Distillation
-Delta, and update the relevant global and/or project profile. Before another
-pass, check whether the target is still the same.
+After execution, verify the result, preserve raw evidence, apply a Distillation Delta, and update the relevant global and/or project profile. Before another pass, check whether the target is still the same.
 ```
 
 ## Trigger Conditions
 
-The Skill should trigger for cases such as:
+CBD should trigger for:
 
 - explicit CBD, research, comparison, or existing-solution requests
 - architecture, implementation-route, product-direction, or tool-selection work
@@ -232,7 +254,7 @@ Keywords include:
 
 ## Verify the Installation
 
-Run one real task and verify the whole loop:
+Confirm the actual `SKILL.md` exists in the host's native directory, then run one real task and verify the full loop:
 
 ```text
 intent gate
@@ -245,17 +267,7 @@ intent gate
 → next-run recovery
 ```
 
-Installation is not successful because the model says it understands CBD.
-It is successful when the next run actually inherits the distilled result.
-
-For Trae CN, also verify the actual file location:
-
-```text
-~/.trae-cn/skills/copy-before-you-do/SKILL.md
-```
-
-If the only copy is under `.trae-cn/builtin_skills`, reinstall it using the Trae
-CN section above.
+Installation is not successful merely because the model says it understands CBD. It is successful when the Skill is discoverable and the next run inherits the distilled result.
 
 ## Adapt It
 
@@ -265,6 +277,6 @@ The base version may be freely changed:
 - remove artifacts already covered by the host
 - replace Markdown with native memory or databases
 - integrate Office Hour, Evals, Codegraph, Superpowers, or other tools
-- change prompts, Guards, source routes, and distillation rules
+- change prompts, guards, source routes, and distillation rules
 
 The best CBD is the version fitted to the actual user, host, project, and workflow.
