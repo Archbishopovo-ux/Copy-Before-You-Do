@@ -2,7 +2,7 @@
 
 ## Current Version
 
-CBD **0.6.2** is the current public seed for host adaptation and early use.
+CBD **0.6.2.1** is a compatibility patch. It fixes installation, discovery, and triggering across Agent Skills hosts without changing the CBD methodology.
 
 CBD is an Agent Skill package. The portable package is:
 
@@ -228,7 +228,7 @@ Recommended behavior:
 Where the host supports persistent instructions, add a compact rule such as:
 
 ```markdown
-## Copy Before You Do 0.6.2
+## Copy Before You Do 0.6.2.1
 
 For complex, risky, unfamiliar, architectural, or cross-module work, run CBD before significant execution.
 
@@ -257,17 +257,14 @@ Keywords include:
 Confirm the actual `SKILL.md` exists in the host's native directory, then run one real task and verify the full loop:
 
 ```text
-intent gate
-→ profile read
-→ grounded decision
-→ execution
-→ reality verification
-→ explicit distillation
-→ profile writeback
+host discovers the Skill
+→ model reads the Skill
+→ CBD triggers
+→ execution and verification
 → next-run recovery
 ```
 
-Installation is not successful merely because the model says it understands CBD. It is successful when the Skill is discoverable and the next run inherits the distilled result.
+Installation is not successful merely because the model says it understands CBD. It is successful when the Skill is discoverable, can trigger, and the next run inherits the distilled result.
 
 ## Adapt It
 
