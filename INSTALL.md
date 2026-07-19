@@ -36,6 +36,78 @@ method-breakdown-template.md
 contract-template.md
 ```
 
+## Trae CN
+
+Trae CN user Skills must be installed in a user or project Skills directory.
+Do **not** place third-party user Skills under `~/.trae-cn/builtin_skills/`;
+that is not the user Skill registry.
+
+### Recommended: install with the Agent Skills CLI
+
+From a shell with access to this repository:
+
+```bash
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae-cn --global --copy --yes
+```
+
+The expected global destination is:
+
+```text
+~/.trae-cn/skills/copy-before-you-do/SKILL.md
+```
+
+For a project-only installation, omit `--global`. The expected destination is:
+
+```text
+<project>/.trae/skills/copy-before-you-do/SKILL.md
+```
+
+For a private repository, make sure Git can already authenticate to GitHub before
+running the CLI.
+
+### Windows PowerShell installer
+
+From the repository root:
+
+```powershell
+# Global Trae CN Skill
+powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope global
+
+# Project-only Skill
+powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope project
+```
+
+The script copies the complete base package. It never writes to
+`.trae-cn/builtin_skills`.
+
+### Trae UI import
+
+Trae can also import a community `SKILL.md` or ZIP package from:
+
+```text
+Settings → Rules & Skills → Skills → Create
+```
+
+After installing, restart Trae CN if the Skill does not appear immediately. Verify
+that the Skill is visible in the Skills or `/` menu and run one real CBD task.
+
+## Trae (international)
+
+Trae uses the same project directory and a different global directory:
+
+```text
+Project: <project>/.trae/skills/copy-before-you-do/SKILL.md
+Global:  ~/.trae/skills/copy-before-you-do/SKILL.md
+```
+
+Using the Agent Skills CLI:
+
+```bash
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae --global --copy --yes
+```
+
 ## Claude Code
 
 ```bash
@@ -175,6 +247,15 @@ intent gate
 
 Installation is not successful because the model says it understands CBD.
 It is successful when the next run actually inherits the distilled result.
+
+For Trae CN, also verify the actual file location:
+
+```text
+~/.trae-cn/skills/copy-before-you-do/SKILL.md
+```
+
+If the only copy is under `.trae-cn/builtin_skills`, reinstall it using the Trae
+CN section above.
 
 ## Adapt It
 
