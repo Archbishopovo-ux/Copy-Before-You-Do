@@ -15,17 +15,17 @@ compatibility: >-
   directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and
   Trae CN locations.
 metadata:
-  version: "0.6.2"
+  version: "0.6.2.1"
   repository: "https://github.com/Archbishopovo-ux/Copy-Before-You-Do"
 ---
 
-# Copy Before You Do 0.6.2
+# Copy Before You Do 0.6.2.1
 
 > CBD。Copy Before You Do。翻译成人话：先抄，再造。
 
 ## Current Scope
 
-`0.6.2` is the current public seed. It makes CBD locally coherent:
+`0.6.2.1` is a compatibility patch. It fixes installation, discovery, and triggering across Agent Skills hosts without changing the CBD methodology.
 
 - recover the actual intent before searching
 - read the user, host, and project reality
@@ -398,7 +398,7 @@ Stop and execute when one or more are true:
 For recursion-prone hosts, default to no more than three CBD passes unless the
 user asks for deeper research.
 
-## Install or Adapt CBD 0.6.2
+## Install or Adapt CBD 0.6.2.1
 
 When explicitly installing or adapting CBD:
 
