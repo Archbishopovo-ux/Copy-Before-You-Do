@@ -2,26 +2,9 @@
 
 ## 当前版本
 
-CBD **0.6.2** 是当前公开的宿主适配与早期使用种子。
+CBD **0.6.2.1** 是兼容修复版：修正不同 Agent 的安装、发现与触发链路，不改变 CBD 方法本身。
 
-## 需要什么
-
-- 支持自定义 Skill 或持久化指令的 AI Agent
-- 从仓库安装时需要 Git
-
-## 复制前先看一眼
-
-CBD 是底层循环，不是目录宗教。先找宿主已经把这些东西放在哪：
-
-- 跨项目的用户 / 宿主 / 方法认知
-- 项目决定与当前真相
-- 原始参考与执行证据
-- 验证结果
-- 留给下一次的提纯写回
-
-已有可用的 `user.md`、项目记忆、决策日志、数据库或归档，就复用它。仓库里的模板是后备方案。
-
-## 基础包
+CBD 是一个 Agent Skill 包。完整基础包包括：
 
 ```text
 SKILL.md
@@ -33,31 +16,191 @@ method-breakdown-template.md
 contract-template.md
 ```
 
-## Claude Code
+请把整个文件夹放到目标宿主真正读取的 Skill 目录中。安装后的父文件夹名称应为：
 
-```bash
-git clone https://github.com/Archbishopovo-ux/Copy-Before-You-Do.git \
-  .claude/skills/copy-before-you-do/
+```text
+copy-before-you-do
 ```
 
-也可以手动复制基础包到 `.claude/skills/copy-before-you-do/`，再从项目的 `CLAUDE.md` 或等价指令引用 `SKILL.md`。
+仓库只是被下载到电脑上，不代表 Skill 已经被宿主注册。
 
-## Codex
+## 推荐：Agent Skills CLI
+
+这套跨宿主安装方式可用于 Trae CN、Trae、Claude Code、Codex、Cursor 等支持 Agent Skills 的客户端。
 
 ```bash
-mkdir -p .codex/instructions/copy-before-you-do/
+# 先查看仓库里可安装的 Skill
+npx skills add Archbishopovo-ux/Copy-Before-You-Do --list
+
+# Trae CN，全局安装
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae-cn --global --copy --yes
+
+# Trae 国际版，全局安装
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent trae --global --copy --yes
+
+# Claude Code，全局安装
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent claude-code --global --copy --yes
+
+# Codex，全局安装
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent codex --global --copy --yes
+
+# Cursor，全局安装
+npx skills add Archbishopovo-ux/Copy-Before-You-Do \
+  --agent cursor --global --copy --yes
+```
+
+如果只想安装到当前项目，去掉 `--global`，并在项目根目录运行。
+
+私有仓库需要先确保本机 Git 已经登录 GitHub。
+
+## 各宿主的原生 Skill 目录
+
+| 宿主 | 项目级 | 全局 |
+|---|---|---|
+| Trae CN | `.trae/skills/copy-before-you-do/` | `~/.trae-cn/skills/copy-before-you-do/` |
+| Trae | `.trae/skills/copy-before-you-do/` | `~/.trae/skills/copy-before-you-do/` |
+| Claude Code | `.claude/skills/copy-before-you-do/` | `~/.claude/skills/copy-before-you-do/` |
+| Codex | `.agents/skills/copy-before-you-do/` | `~/.agents/skills/copy-before-you-do/` |
+| Cursor | `.cursor/skills/copy-before-you-do/` | `~/.cursor/skills/copy-before-you-do/` |
+
+下面两个旧路径不要再当成 Skill 注册目录：
+
+- `.codex/instructions/` 不是当前 Codex 的 Agent Skills 目录。
+- `.cursor/rules/` 是 Cursor 规则目录，不是 Agent Skills 目录。
+
+## Trae CN
+
+Trae CN 的用户 Skill 必须安装到全局或项目 Skill 目录。
+
+不要把第三方用户 Skill 放到：
+
+```text
+~/.trae-cn/builtin_skills/
+```
+
+文件出现在 `builtin_skills` 里，只能证明仓库被放进去了，不能证明 Trae 已经注册并能发现它。
+
+### Windows PowerShell 安装器
+
+在仓库根目录运行：
+
+```powershell
+# Trae CN 全局安装
+powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope global
+
+# 只安装到当前项目
+powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope project
+```
+
+全局安装后应存在：
+
+```text
+C:\Users\<你的用户名>\.trae-cn\skills\copy-before-you-do\SKILL.md
+```
+
+脚本会复制完整的七个基础文件，不会写入 `builtin_skills`。
+
+### Trae 界面导入
+
+也可以从下面的位置导入 `SKILL.md` 或 ZIP：
+
+```text
+设置 → Rules & Skills → Skills → Create
+```
+
+安装后如果没有立刻出现，重启 Trae CN 或刷新 Skills 页面。
+
+## Claude Code
+
+个人全局安装：
+
+```bash
+mkdir -p ~/.claude/skills/copy-before-you-do/
 cp SKILL.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
-   .codex/instructions/copy-before-you-do/
+   ~/.claude/skills/copy-before-you-do/
 ```
 
-从 `AGENTS.md`、`CODEX.md` 或宿主原生启动文件引用它。
+项目级安装：
 
-## Cursor 与其他 Agent
+```bash
+mkdir -p .claude/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   .claude/skills/copy-before-you-do/
+```
 
-Cursor 可以放在 `.cursor/rules/copy-before-you-do/`。其他 Agent 放到其读取 Skills、指令与持久化上下文的位置即可；文件名和目录都可以变。
+Claude Code 会原生发现这两个位置。Skill 被发现不需要再从 `CLAUDE.md` 手动引用，但项目仍可使用 `CLAUDE.md` 保存长期指令。
+
+## Codex
+
+Codex 当前从项目的 `.agents/skills` 和用户的 `~/.agents/skills` 发现 Skill。
+
+个人全局安装：
+
+```bash
+mkdir -p ~/.agents/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   ~/.agents/skills/copy-before-you-do/
+```
+
+项目级安装：
+
+```bash
+mkdir -p .agents/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   .agents/skills/copy-before-you-do/
+```
+
+Codex 通常会自动识别修改。如果新建顶层目录后没有出现，再重启。
+
+## Cursor
+
+Cursor 的 Agent Skills 使用 `.cursor/skills`，不是 `.cursor/rules`。
+
+个人全局安装：
+
+```bash
+mkdir -p ~/.cursor/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   ~/.cursor/skills/copy-before-you-do/
+```
+
+项目级安装：
+
+```bash
+mkdir -p .cursor/skills/copy-before-you-do/
+cp SKILL.md host-adaptation-template.md \
+   global-local-profile-template.md project-local-profile-template.md \
+   reference-map-template.md method-breakdown-template.md \
+   contract-template.md \
+   .cursor/skills/copy-before-you-do/
+```
+
+发现后可从 Cursor 的斜杠菜单选择该 Skill。
+
+## 其他 Agent
+
+使用宿主原生的 Agent Skills 目录，或使用 `npx skills add` 并填写对应的 `--agent` 名称。
+
+不要把某一个宿主的安装路径写进通用 Skill，再让所有宿主照抄。安装位置属于宿主和安装器，不属于 CBD 方法本身。
 
 ## 两层逻辑 Profile
 
@@ -69,14 +212,14 @@ Cursor 可以放在 `.cursor/rules/copy-before-you-do/`。其他 Agent 放到其
 → 当前项目目标、决定、现役方案与条件
 ```
 
-这不要求真的创建两个同名文件。优先复用宿主已有位置；没有可靠位置时，再把模板放到启动时会读取的位置。保持短、提纯，原始三件套与执行记录仍留在原来的归档里。
+这不要求真的创建两个同名文件。优先复用宿主已有位置；没有可靠位置时，再把模板放到启动时会读取的位置。保持短、提纯，原始参考、拆解、合约和执行记录继续留在原有归档里。
 
 ## 最小持久化规则
 
-放进宿主原生持久化指令文件，并按你的路径调整：
+宿主支持持久化指令时，可以加入一条精简规则：
 
 ```markdown
-## Copy Before You Do 0.6.2
+## Copy Before You Do 0.6.2.1
 
 遇到复杂、高风险、陌生、架构或跨模块工作时，在明显执行前运行 CBD。
 
@@ -87,7 +230,17 @@ Cursor 可以放在 `.cursor/rules/copy-before-you-do/`。其他 Agent 放到其
 
 ## 验证安装
 
-安装成功不靠模型说“我懂了”。当下一次运行真的继承了已经提纯的结果，才算它在这儿活过一次。
+先确认 `SKILL.md` 确实位于宿主原生 Skill 目录，再用一个真实任务验证：
+
+```text
+宿主发现 Skill
+→ 模型读取 Skill
+→ CBD 被触发
+→ 执行与验证
+→ 下一轮继承结果
+```
+
+安装成功不靠模型说“我懂了”。必须真的能被发现、能触发，并让下一次运行继承结果。
 
 ## 改它
 
