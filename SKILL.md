@@ -1,43 +1,22 @@
 ---
 name: copy-before-you-do
 description: >-
-  Before meaningful execution, lock what the user is actually trying to do,
-  recover local reality, reuse existing experience, verify in reality, explicitly
-  distill the result, and let the next run inherit cleaner knowledge.
-version: 0.6.2
-trigger:
-  domain:
-    - development
-    - design
-    - writing
-    - business
-    - game_design
-    - research
-  keywords:
-    - "先搜再动手"
-    - "有人做过吗"
-    - "先调研"
-    - "抄方案"
-    - "先抄再造"
-    - "再 CBD 一下"
-    - "轻 CBD"
-    - "research first"
-    - "copy before"
-    - "existing solutions"
-    - "ground before build"
-  auto_detect: true
-install:
-  type: file_copy
-  files:
-    - SKILL.md
-    - host-adaptation-template.md
-    - global-local-profile-template.md
-    - project-local-profile-template.md
-    - reference-map-template.md
-    - method-breakdown-template.md
-    - contract-template.md
-  path: .claude/skills/copy-before-you-do/
+  Use CBD (Copy Before You Do) before meaningful execution to lock the user's actual
+  goal, recover local reality, reuse existing internal and external experience,
+  execute and verify, distill what changed, and make the next run inherit cleaner
+  knowledge. Trigger for explicit CBD, research, comparison, architecture,
+  implementation-route, product-direction, tool-selection, complex, risky,
+  unfamiliar, expensive, irreversible, or cross-module work, and for phrases such
+  as 先搜再动手, 有人做过吗, 先调研, 抄方案, 再 CBD 一下, 轻 CBD, research first,
+  copy before, existing solutions, and ground before build.
 license: MIT
+compatibility: >-
+  Compatible with Agent Skills hosts. Install into the host's native Skills
+  directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and
+  Trae CN locations.
+metadata:
+  version: "0.6.2"
+  repository: "https://github.com/Archbishopovo-ux/Copy-Before-You-Do"
 ---
 
 # Copy Before You Do 0.6.2
