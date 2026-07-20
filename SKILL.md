@@ -285,6 +285,12 @@ CBD feeds a grounded decision into the host's native workflow, then gets out of
 the way. Verification may be tests, user acceptance, observed output, business
 results, or another domain-appropriate check.
 
+A CBD run does not end at verification. When a task or meaningful stage reaches a
+clear boundary, continue through Phases 7-9 before declaring the run complete if
+the work produced unsaved evidence, a changed decision basis, reusable experience,
+or an unresolved anomaly. If nothing materially changed, explicitly close with no
+meaningful delta and do not mutate a profile.
+
 ### 7. Preserve raw evidence
 
 The traditional three artifacts and execution logs are raw case files:
@@ -298,6 +304,11 @@ The traditional three artifacts and execution logs are raw case files:
 They are evidence, not self-updating knowledge.
 
 ### 8. Distill explicitly
+
+Phase 8 is a normal closeout step, not a human-command-only action. Run it when a
+task or meaningful stage clearly ends, before switching to another task, after a
+passed stage gate or a commit that closes the current unit of work, or when an
+interruption would otherwise lose reusable evidence.
 
 Do not assume rereading old artifacts equals learning.
 
@@ -344,6 +355,11 @@ raw sources and process → archived artifacts / native logs
 ```
 
 Default startup reads distilled conclusions, not every old file.
+
+When the Distillation Delta contains a meaningful change, write it back before
+closing the task or moving to another one. When there is no meaningful delta, leave
+profiles unchanged and state that no writeback was required. The human command is
+an explicit recovery or audit path, not the sole trigger for Phases 8-9.
 
 ### 10. Check target drift before another pass
 
@@ -418,7 +434,7 @@ Installation succeeds only when the next run actually inherits the distilled res
 - **再 CBD 一下**: find the weak layer, missing route, counterexample, failed assumption, or adaptation error
 - **CBD 一下这个决定**: audit the Task Lock, local fit, decision, and evidence
 - **开干**: freeze scope and enter execution
-- **把这次写回 CBD**: preserve evidence, distill, and update the relevant profile
+- **把这次写回 CBD**: explicitly force or recover evidence preservation, distillation, and relevant profile writeback; it is not the only trigger
 - **CBD 一下你自己**: inspect host behavior and adjust guards from evidence
 - **去读本地档案**: reread global and project profiles
 - **目标变了**: reopen the full Intent Gate
