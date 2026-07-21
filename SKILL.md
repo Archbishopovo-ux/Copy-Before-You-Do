@@ -43,8 +43,8 @@ Before asking whether someone has already done it, first ask:
 
 > **What the fuck are you actually trying to do?**
 
-CBD is not a search ritual and not a fixed three-file ceremony. It is a local,
-empirical learning loop:
+CBD is not a search ritual and does not force the same artifact weight onto every
+task. It is a local, empirical learning loop:
 
 ```text
 intent lock
@@ -73,12 +73,19 @@ The bundled version is a minimum coherent loop, not the one correct CBD.
 
 Users and hosts may freely:
 
-- rename, merge, split, or remove bundled artifacts
+- rename, merge, split, or remove bundled artifacts for light work
 - replace Markdown with databases, memory services, vector stores, or native files
 - reuse an existing `user.md`, project truth file, decision log, or archive
 - integrate Office Hour, Evals, Codegraph, Superpowers, or other workflows
 - change prompts, guards, source routes, and distillation rules
 - make CBD disappear into an existing operating system
+
+For complex work, the three evidence roles must still remain fully recoverable even
+when filenames or storage systems change:
+
+1. reference map
+2. method breakdown and reuse decision
+3. execution contract
 
 The invariant is not the filenames. The invariant is:
 
@@ -145,6 +152,11 @@ assumptions_to_verify:
 ```
 
 If it cannot be recovered reliably, ask only for missing decision-changing information.
+
+At the Task Lock, the user and agent determine whether the run is light or complex.
+Do not hard-code one universal complexity threshold. Use local signals such as risk,
+reversibility, scope, unfamiliarity, cost, cross-module impact, duration,
+collaboration, and audit needs. The user may explicitly override the classification.
 
 ## Phase 0: CBD the Host and Local Reality
 
@@ -328,8 +340,19 @@ Preserve enough for the executor:
 - acceptance tests or observable success conditions
 - assumptions still needing verification
 
-Use native plan, contract, task, or decision files. Create bundled artifacts only
-when the host lacks a better home.
+For a light task, this may be a compact inline trace or native plan.
+
+For a complex task, preserve the full three-piece set before meaningful execution:
+
+1. **Reference map** containing the access-verified Copy disclosure, relevant local
+   context pointers, and selected or rejected references.
+2. **Method breakdown and reuse decision** explaining how the references work and
+   why the task will Adopt, Extend, Compose, Rekreate, Reject, or Build.
+3. **Execution contract** freezing scope, exclusions, constraints, acceptance,
+   verification, and unresolved assumptions.
+
+The exact filenames are optional. Host-native equivalents are valid only when all
+three roles remain complete, distinct, and recoverable.
 
 ### 6. Execute and verify against reality
 
@@ -345,14 +368,16 @@ meaningful delta and do not mutate a profile.
 
 ### 7. Preserve raw evidence
 
-The traditional three artifacts and execution logs are raw case files:
+The full three-piece evidence set is:
 
-- search disclosure with access-verified external links
-- reference evidence / reference map
-- method breakdown and decision
+- reference map, including access-verified external links and `What did you search?`
+- method breakdown and reuse decision
 - execution contract
-- outcome, incident, or verification result
-- rerun inputs
+
+Outcome, incident, verification, and rerun inputs supplement that set.
+
+For complex tasks, preserve all three in full. For light tasks, a compact inline or
+native trace may cover the same information roles without creating three files.
 
 They are evidence, not self-updating knowledge.
 
@@ -446,17 +471,21 @@ CBD must remain able to:
 
 Office Hour may make these richer. CBD must remain coherent without it.
 
-## Artifacts Are Optional; Information Is Not
+## Artifact Weight Follows Task Complexity
 
-Logical layers do not require one file per layer. Prefer the smallest storage
-shape that preserves current distilled knowledge and recoverable evidence.
+The user and agent decide whether the run is light or complex from the real task.
+There is no universal complexity score and no requirement to classify every task
+with a ceremony. Use the accepted Task Lock and local preference.
 
-For a light task, the trace may fit in a few lines. For a high-risk task, it may
-require full files and independent verification.
+For a light task, the trace may fit in a few lines. The `What did you search?`
+disclosure remains mandatory for a complete CBD run, but it may be delivered inline
+or stored in a native log.
 
-The `What did you search?` disclosure is mandatory for a complete CBD run, but it
-may be delivered inline or stored in a native log. The information is mandatory;
-a new standalone file is not.
+For a complex task, the complete three-piece evidence set must exist before
+execution and remain recoverable afterward. It may use the bundled templates or
+clear host-native equivalents, but none of the three information roles may vanish.
+
+The storage shape is adaptable. The evidence obligation is not.
 
 ## Stop Exit
 
