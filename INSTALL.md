@@ -2,7 +2,7 @@
 
 ## Current Version
 
-CBD **0.6.2.1** is a compatibility patch. It fixes installation, discovery, and triggering across Agent Skills hosts without changing the CBD methodology.
+CBD **0.6.2.2** is a process compatibility patch. A complete CBD run must disclose the external references actually opened during the run with real links; local artifacts and user feedback cannot by themselves stand in for Copy.
 
 CBD is an Agent Skill package. The portable package is:
 
@@ -228,11 +228,11 @@ Recommended behavior:
 Where the host supports persistent instructions, add a compact rule such as:
 
 ```markdown
-## Copy Before You Do 0.6.2.1
+## Copy Before You Do 0.6.2.2
 
 For complex, risky, unfamiliar, architectural, or cross-module work, run CBD before significant execution.
 
-Before searching, lock what the user is actually trying to do. Read the native global profile, project profile, and current project truth. Reuse internal implementation, decisions, failures, and verified experience before searching externally.
+Before searching, lock what the user is actually trying to do. Read the native global profile, project profile, and current project truth. A complete CBD run must actually search and open external references, then disclose `What did you search?` with real links. If no valid external reference is found, say so; do not treat local artifacts or user feedback alone as Copy.
 
 After execution, verify the result, preserve raw evidence, apply a Distillation Delta, and update the relevant global and/or project profile. Before another pass, check whether the target is still the same.
 ```
@@ -260,6 +260,7 @@ Confirm the actual `SKILL.md` exists in the host's native directory, then run on
 host discovers the Skill
 → model reads the Skill
 → CBD triggers
+→ external reference links are verifiable, or incomplete Copy is reported explicitly
 → execution and verification
 → next-run recovery
 ```
