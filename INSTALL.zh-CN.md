@@ -2,7 +2,7 @@
 
 ## 当前版本
 
-CBD **0.6.2.1** 是兼容修复版：修正不同 Agent 的安装、发现与触发链路，不改变 CBD 方法本身。
+CBD **0.6.2.2** 是流程兼容性修复版：完整 CBD 必须交付本轮实际打开过的外部参考与真实链接；内部资料和用户反馈不能单独冒充 Copy。
 
 CBD 是一个 Agent Skill 包。完整基础包包括：
 
@@ -219,11 +219,11 @@ cp SKILL.md host-adaptation-template.md \
 宿主支持持久化指令时，可以加入一条精简规则：
 
 ```markdown
-## Copy Before You Do 0.6.2.1
+## Copy Before You Do 0.6.2.2
 
 遇到复杂、高风险、陌生、架构或跨模块工作时，在明显执行前运行 CBD。
 
-先锁定用户真正要做什么；读取原生全局 Profile、项目 Profile 和项目当前真相；先复用内部实现、决定、失败和已验证经验，再考虑外部参考。
+先锁定用户真正要做什么；读取原生全局 Profile、项目 Profile 和项目当前真相。完整 CBD 必须实际搜索并打开外部参考，在结论中交付“你都搜了啥”和真实链接；没找到必须说明，不能把内部资料或用户反馈单独冒充 Copy。
 
 执行后验证结果，保留原始证据，应用 Distillation Delta，更新对应的全局和/或项目 Profile。下一轮前先检查目标还是不是同一个。
 ```
@@ -236,6 +236,7 @@ cp SKILL.md host-adaptation-template.md \
 宿主发现 Skill
 → 模型读取 Skill
 → CBD 被触发
+→ 外部参考链接可核验，或明确报告 Copy 未完成
 → 执行与验证
 → 下一轮继承结果
 ```
