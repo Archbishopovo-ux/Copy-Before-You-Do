@@ -10,6 +10,7 @@ $sourceRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $files = @(
     "SKILL.md",
     "CBD-FRIENDS.md",
+    "CBD-AUTOMATIONS.md",
     "host-adaptation-template.md",
     "global-local-profile-template.md",
     "project-local-profile-template.md",
