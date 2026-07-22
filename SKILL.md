@@ -2,9 +2,10 @@
 name: copy-before-you-do
 description: >-
   Use CBD (Copy Before You Do) before meaningful execution to lock the user's actual
-  goal, recover local reality, search and open traceable external references, reuse
-  existing internal and external experience, execute and verify, distill what changed,
-  and make the next run inherit cleaner knowledge. Trigger for explicit CBD, research,
+  goal, recover local reality, complete a proactive first-use adaptation, search and
+  open traceable external references, reuse existing internal and external experience,
+  execute and verify, distill what changed, and make the next run inherit cleaner
+  knowledge. Trigger for explicit CBD, research,
   comparison, architecture, implementation-route, product-direction, tool-selection,
   complex, risky, unfamiliar, expensive, irreversible, or cross-module work, and for
   phrases such as 先搜再动手, 有人做过吗, 先调研, 抄方案, 再 CBD 一下, 轻 CBD,
@@ -15,27 +16,27 @@ compatibility: >-
   directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and
   Trae CN locations.
 metadata:
-  version: "0.6.2.2"
+  version: "0.6.3"
   repository: "https://github.com/Archbishopovo-ux/Copy-Before-You-Do"
 ---
 
-# Copy Before You Do 0.6.2.2
+# Copy Before You Do 0.6.3
 
 > CBD。Copy Before You Do。翻译成人话：先抄，再造。
 
 ## Current Scope
 
-`0.6.2.2` is a process compatibility patch. It makes the Copy step explicit across
-hosts that otherwise treat local context and user feedback as sufficient research.
-A complete CBD run must disclose real external references that were actually opened,
-or explicitly report that no valid external reference was found. This does not
-promise source correctness and does not turn every local task into a full search run.
+`0.6.3` adds mandatory first-use adaptation. CBD must not wait for a new user to
+already know when or how to invoke a methodology Skill. After installation, the
+agent actively guides one real, low-risk use, observes what the user corrects, and
+preserves a lightweight adaptation record that changes the next run.
 
-- recover the actual intent before searching
-- read the user, host, and project reality
-- reuse internal context and independently traceable external experience
-- execute and verify
-- explicitly distill results into reusable local knowledge
+- recover the actual intent before searching or acting
+- actively create a real first-use opportunity instead of waiting for perfect input
+- fall back from a live task to tools, knowledge work, or the Agent setup itself
+- preserve a short first-use adaptation record
+- keep external Copy traceable and complex-task evidence complete
+- execute, verify, distill, and make the next run inherit the result
 
 ## Core
 
@@ -115,6 +116,77 @@ Run CBD when any of these are true:
 
 Do not force a full run for a tiny, reversible, fully specified task. A quick
 internal check may be enough, but the actual intent must still be understood.
+
+## Mandatory First-Use Adaptation
+
+A Skill cannot rely on a new user already knowing its concrete use cases. CBD is
+especially easy to forget when it remains passive. A new installation is therefore
+only **installed**, not **locally adapted**, until one real first-use loop has completed.
+
+The agent must actively guide that first use. Do not begin with a preference
+questionnaire or a large menu. Inspect available context, select one low-risk starting
+point, explain the intent briefly, and move forward until a value judgment, permission
+boundary, or missing decision-changing fact genuinely requires the user.
+
+Use this fallback order:
+
+1. **Current real task**
+   - apply CBD to work the user is already trying to complete
+2. **Existing tools and capabilities**
+   - inspect available MCPs, Skills, connectors, files, memory, and workflows
+   - compose one useful, reversible or read-only workflow and run it
+3. **Search plus knowledge comparison**
+   - choose a topic the user actually cares about
+   - search first, compare with existing notes or memory, distill the delta, and
+     propose or perform an authorized writeback
+4. **CBD the Agent setup**
+   - when the user has no task, tools, knowledge system, or clear idea, use this
+     repository's design intent, examples, evals, and templates as starting seeds
+   - search externally for suitable Skills, MCPs, memory systems, project structures,
+     and workflows
+   - assemble the smallest useful environment: a user understanding, a memory home,
+     a project home, one real workflow, and explicit permission boundaries
+
+The fallback is not a recursive obligation to build an entire Agent operating system.
+Choose the smallest route that can produce a result the user can actually judge.
+
+Prefer read-only and reversible actions during first use. Installing tools, sending
+messages, changing external systems, or creating durable automation requires the
+normal authorization boundary.
+
+### First-Use Adaptation Record
+
+After the user has seen a real result and had a chance to correct it, preserve a
+short record in a native persistent location. Create a separate file only when no
+better home exists.
+
+```yaml
+first_use_object:
+inferred_real_intent:
+observed_user_corrections:
+active_triggers:
+interaction_and_artifact_preference:
+permission_boundaries:
+next_run_must_change:
+unresolved:
+```
+
+A few lines are enough. The record is not a biography and not a claim that the
+user's intent is permanently solved. It is the first falsifiable local hypothesis.
+
+First-use adaptation is complete only when:
+
+```text
+real use happened
+→ the user saw an observable result
+→ user correction or acceptance was available
+→ a lightweight adaptation record was written
+→ the next run knows where to read it
+```
+
+If the user postpones first use, respect that decision and record adaptation as
+deferred. Do not pretend local adaptation is complete, and do not nag on every turn;
+surface the invitation again when a suitable real task appears.
 
 ## Phase -1: Mandatory Intent Gate
 
@@ -215,7 +287,7 @@ short current-state layer distilled from them.
 Preferred startup order:
 
 ```text
-global LOCAL_PROFILE
+global LOCAL_PROFILE, including first-use adaptation when relevant
 → project LOCAL_PROFILE
 → current project truth and task files
 → current request and recent results
@@ -233,6 +305,7 @@ Keep only the guards the host's observed behavior still needs.
 | Intent guard | search or execute before understanding the actual goal |
 | Profile guard | ignore available user, host, or project context |
 | Trigger guard | forget CBD unless the user names it |
+| First-use guard | finish installation without actively guiding one real adaptation loop |
 | Coverage guard | skip independent references, treat local context as Copy, or stop at one convenient source |
 | Decision guard | collect references without changing or explaining the choice |
 | Execution gate | start before constraints and acceptance are clear |
@@ -500,7 +573,7 @@ Stop and execute when one or more are true:
 For recursion-prone hosts, default to no more than three CBD passes unless the
 user asks for deeper research.
 
-## Install or Adapt CBD 0.6.2.2
+## Install or Adapt CBD 0.6.3
 
 When explicitly installing or adapting CBD:
 
@@ -510,12 +583,17 @@ When explicitly installing or adapting CBD:
 4. identify raw-evidence, verification, and writeback locations
 5. enable only unsupported guards
 6. add a minimal persistent trigger when authorized
-7. run one real task and verify the whole loop connects
+7. actively guide one real first-use adaptation through the fallback order
+8. preserve the lightweight First-Use Adaptation Record
+9. verify that the next run reads it and behaves differently where required
 
-Installation succeeds only when the next run actually inherits the distilled result.
+File installation succeeds when the host discovers CBD. Local adaptation succeeds
+only after the user has experienced one real result and the next run inherits the
+adaptation record.
 
 ## Human Commands
 
+- **先带我跑一次 CBD**: actively select and run the lightest real first-use adaptation
 - **轻 CBD 一下**: recover intent and existing experience without forcing full artifacts
 - **再 CBD 一下**: find the weak layer, missing route, counterexample, failed assumption, or adaptation error
 - **CBD 一下这个决定**: audit the Task Lock, local fit, decision, and evidence
@@ -528,7 +606,9 @@ Installation succeeds only when the next run actually inherits the distilled res
 ## Boundaries
 
 CBD does not guarantee source credibility, factual correctness, optimal decisions,
-perfect local understanding, or first-run executability.
+perfect local understanding, or first-run executability. First-use adaptation does
+not grant the agent permission to invent the user's goals or perform irreversible
+setup without authorization.
 
 For a complete run, it guarantees that external references were actually searched,
 opened, and disclosed through real links, or that failure to find one was explicitly
