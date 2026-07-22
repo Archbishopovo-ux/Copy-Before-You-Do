@@ -2,34 +2,38 @@
 name: copy-before-you-do
 description: >-
   Use CBD (Copy Before You Do) before meaningful execution to lock the user's actual
-  goal, recover local reality, reuse existing internal and external experience,
-  execute and verify, distill what changed, and make the next run inherit cleaner
-  knowledge. Trigger for explicit CBD, research, comparison, architecture,
-  implementation-route, product-direction, tool-selection, complex, risky,
-  unfamiliar, expensive, irreversible, or cross-module work, and for phrases such
-  as 先搜再动手, 有人做过吗, 先调研, 抄方案, 再 CBD 一下, 轻 CBD, research first,
-  copy before, existing solutions, and ground before build.
+  goal, recover local reality, search and open traceable external references, reuse
+  existing internal and external experience, execute and verify, distill what changed,
+  and make the next run inherit cleaner knowledge. Trigger for explicit CBD, research,
+  comparison, architecture, implementation-route, product-direction, tool-selection,
+  complex, risky, unfamiliar, expensive, irreversible, or cross-module work, and for
+  phrases such as 先搜再动手, 有人做过吗, 先调研, 抄方案, 再 CBD 一下, 轻 CBD,
+  research first, copy before, existing solutions, and ground before build.
 license: MIT
 compatibility: >-
   Compatible with Agent Skills hosts. Install into the host's native Skills
   directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and
   Trae CN locations.
 metadata:
-  version: "0.6.2.1"
+  version: "0.6.2.2"
   repository: "https://github.com/Archbishopovo-ux/Copy-Before-You-Do"
 ---
 
-# Copy Before You Do 0.6.2.1
+# Copy Before You Do 0.6.2.2
 
 > CBD。Copy Before You Do。翻译成人话：先抄，再造。
 
 ## Current Scope
 
-`0.6.2.1` is a compatibility patch. It fixes installation, discovery, and triggering across Agent Skills hosts without changing the CBD methodology.
+`0.6.2.2` is a process compatibility patch. It makes the Copy step explicit across
+hosts that otherwise treat local context and user feedback as sufficient research.
+A complete CBD run must disclose real external references that were actually opened,
+or explicitly report that no valid external reference was found. This does not
+promise source correctness and does not turn every local task into a full search run.
 
 - recover the actual intent before searching
 - read the user, host, and project reality
-- reuse internal and external experience
+- reuse internal context and independently traceable external experience
 - execute and verify
 - explicitly distill results into reusable local knowledge
 
@@ -39,8 +43,8 @@ Before asking whether someone has already done it, first ask:
 
 > **What the fuck are you actually trying to do?**
 
-CBD is not a search ritual and not a fixed three-file ceremony. It is a local,
-empirical learning loop:
+CBD is not a search ritual and does not force the same artifact weight onto every
+task. It is a local, empirical learning loop:
 
 ```text
 intent lock
@@ -59,25 +63,37 @@ CBD does not guarantee correctness. It prevents a powerful search or execution
 system from confidently optimizing the wrong problem, and it turns verified
 results into cleaner local knowledge instead of a pile of old files.
 
+A complete CBD run guarantees only that Copy actually occurred and can be audited:
+external references were searched, opened, and disclosed with real links. It does
+not guarantee that those references were correct, sufficient, or adapted well.
+
 ## Base Is a Seed, Not a Uniform
 
 The bundled version is a minimum coherent loop, not the one correct CBD.
 
 Users and hosts may freely:
 
-- rename, merge, split, or remove bundled artifacts
+- rename, merge, split, or remove bundled artifacts for light work
 - replace Markdown with databases, memory services, vector stores, or native files
 - reuse an existing `user.md`, project truth file, decision log, or archive
 - integrate Office Hour, Evals, Codegraph, Superpowers, or other workflows
 - change prompts, guards, source routes, and distillation rules
 - make CBD disappear into an existing operating system
 
+For complex work, the three evidence roles must still remain fully recoverable even
+when filenames or storage systems change:
+
+1. reference map
+2. method breakdown and reuse decision
+3. execution contract
+
 The invariant is not the filenames. The invariant is:
 
 ```text
 know what is actually being done
-→ inspect existing experience
-→ adapt it to local reality
+→ recover local reality
+→ find traceable existing references
+→ adapt them to local reality
 → execute and verify
 → distill what changed
 → make the next run inherit the result
@@ -136,6 +152,11 @@ assumptions_to_verify:
 ```
 
 If it cannot be recovered reliably, ask only for missing decision-changing information.
+
+At the Task Lock, the user and agent determine whether the run is light or complex.
+Do not hard-code one universal complexity threshold. Use local signals such as risk,
+reversibility, scope, unfamiliarity, cost, cross-module impact, duration,
+collaboration, and audit needs. The user may explicitly override the classification.
 
 ## Phase 0: CBD the Host and Local Reality
 
@@ -212,7 +233,7 @@ Keep only the guards the host's observed behavior still needs.
 | Intent guard | search or execute before understanding the actual goal |
 | Profile guard | ignore available user, host, or project context |
 | Trigger guard | forget CBD unless the user names it |
-| Coverage guard | search one convenient source and stop |
+| Coverage guard | skip independent references, treat local context as Copy, or stop at one convenient source |
 | Decision guard | collect references without changing or explaining the choice |
 | Execution gate | start before constraints and acceptance are clear |
 | Verification guard | treat plausibility as a successful result |
@@ -233,17 +254,60 @@ Run the Mandatory Intent Gate and preserve the Task Lock.
 
 Read global and project profiles when available, then current project truth.
 
-### 3. Search internal and past experience first
+### 3. Ground locally, then perform the Copy step
 
-Prefer, in order:
+Inspect local reality first:
 
 1. current project implementation and tests
 2. project decisions, memory, incidents, checkpoints, and previous runs
 3. distilled global and project profile knowledge
-4. external mature implementations and primary documentation
-5. failures, counterexamples, early versions, and adjacent fields when useful
+
+Local-first does not mean local-only. Internal artifacts and user feedback describe
+local reality, constraints, and outcomes. They do not by themselves satisfy the
+Copy step and must not be presented as independent external research.
+
+For a complete CBD run, search for existing external references when the decision
+concerns external facts, available solutions, standards, practices, products,
+tools, methods, or claims about what others have done. Prefer:
+
+1. maintained mature implementations and primary documentation
+2. independent real-world cases and evaluations
+3. failures, counterexamples, early versions, and adjacent fields when useful
+
+Open the reference itself. A search-result snippet, generated citation, remembered
+URL, or unvisited link does not count as an accessed reference.
+
+A purely local or explicitly offline pass may still be useful when external evidence
+cannot materially change the decision. State that scope explicitly and do not call
+it a complete CBD run.
 
 Profiles are evidence, not eternal truth. Check applicability against the Task Lock.
+
+#### Mandatory Copy disclosure: `What did you search?`
+
+Before declaring a CBD run complete, disclose a compact record of the external
+references actually searched and opened during that run. For each reference include:
+
+```yaml
+title:
+url:                 # real, directly openable link
+access_verified: yes # opened during this run
+used_for:            # what judgment it affected
+reuse:               # Adopt / Extend / Compose / Rekreate / Reject / Context only
+```
+
+The link must resolve to the referenced material and must have been opened during
+the current run. Do not invent links, copy unvisited links from the user, or treat
+search snippets as if the underlying source was read.
+
+If no valid external reference is found, disclose:
+
+- the queries, indexes, repositories, or routes attempted
+- why the results were inaccessible or unusable
+- `Copy incomplete: local-only decision, not a complete CBD run`
+
+CBD guarantees that the search and references exist and are traceable. It does not
+guarantee that the references or the resulting decision are correct.
 
 ### 4. Decide how to reuse
 
@@ -276,8 +340,19 @@ Preserve enough for the executor:
 - acceptance tests or observable success conditions
 - assumptions still needing verification
 
-Use native plan, contract, task, or decision files. Create bundled artifacts only
-when the host lacks a better home.
+For a light task, this may be a compact inline trace or native plan.
+
+For a complex task, preserve the full three-piece set before meaningful execution:
+
+1. **Reference map** containing the access-verified Copy disclosure, relevant local
+   context pointers, and selected or rejected references.
+2. **Method breakdown and reuse decision** explaining how the references work and
+   why the task will Adopt, Extend, Compose, Rekreate, Reject, or Build.
+3. **Execution contract** freezing scope, exclusions, constraints, acceptance,
+   verification, and unresolved assumptions.
+
+The exact filenames are optional. Host-native equivalents are valid only when all
+three roles remain complete, distinct, and recoverable.
 
 ### 6. Execute and verify against reality
 
@@ -293,13 +368,16 @@ meaningful delta and do not mutate a profile.
 
 ### 7. Preserve raw evidence
 
-The traditional three artifacts and execution logs are raw case files:
+The full three-piece evidence set is:
 
-- reference evidence / reference map
-- method breakdown and decision
+- reference map, including access-verified external links and `What did you search?`
+- method breakdown and reuse decision
 - execution contract
-- outcome, incident, or verification result
-- rerun inputs
+
+Outcome, incident, verification, and rerun inputs supplement that set.
+
+For complex tasks, preserve all three in full. For light tasks, a compact inline or
+native trace may cover the same information roles without creating three files.
 
 They are evidence, not self-updating knowledge.
 
@@ -393,13 +471,21 @@ CBD must remain able to:
 
 Office Hour may make these richer. CBD must remain coherent without it.
 
-## Artifacts Are Optional; Information Is Not
+## Artifact Weight Follows Task Complexity
 
-Logical layers do not require one file per layer. Prefer the smallest storage
-shape that preserves current distilled knowledge and recoverable evidence.
+The user and agent decide whether the run is light or complex from the real task.
+There is no universal complexity score and no requirement to classify every task
+with a ceremony. Use the accepted Task Lock and local preference.
 
-For a light task, the trace may fit in a few lines. For a high-risk task, it may
-require full files and independent verification.
+For a light task, the trace may fit in a few lines. The `What did you search?`
+disclosure remains mandatory for a complete CBD run, but it may be delivered inline
+or stored in a native log.
+
+For a complex task, the complete three-piece evidence set must exist before
+execution and remain recoverable afterward. It may use the bundled templates or
+clear host-native equivalents, but none of the three information roles may vanish.
+
+The storage shape is adaptable. The evidence obligation is not.
 
 ## Stop Exit
 
@@ -414,7 +500,7 @@ Stop and execute when one or more are true:
 For recursion-prone hosts, default to no more than three CBD passes unless the
 user asks for deeper research.
 
-## Install or Adapt CBD 0.6.2.1
+## Install or Adapt CBD 0.6.2.2
 
 When explicitly installing or adapting CBD:
 
@@ -444,7 +530,13 @@ Installation succeeds only when the next run actually inherits the distilled res
 CBD does not guarantee source credibility, factual correctness, optimal decisions,
 perfect local understanding, or first-run executability.
 
-It guarantees only a disciplined, traceable empirical question:
+For a complete run, it guarantees that external references were actually searched,
+opened, and disclosed through real links, or that failure to find one was explicitly
+reported without pretending the Copy step was complete.
 
-> **What are we actually doing, what existed, what fit locally, what happened,
-> what was distilled, and what should the next run inherit?**
+It guarantees presence and traceability, not truth.
+
+Its disciplined empirical question is:
+
+> **What are we actually doing, what real references did we open, what fit locally,
+> what happened, what was distilled, and what should the next run inherit?**
