@@ -22,6 +22,7 @@ last_confirmed:
 - **Environment and resource constraints:**
 - **Current success definition:**
 - **Authoritative project files:**
+- **Native task / automation system:**
 
 ## Active Solution and Decisions
 
@@ -41,6 +42,46 @@ last_confirmed:
 |---|---|---|---|
 | | | | |
 
+## Automation Roots
+
+An Automation Root is a future-return candidate, not yet a durable task. Keep it only
+when future evidence is expected to exist, the future runtime can realistically access
+it, and the result may change a project decision.
+
+| Subject | Signal | Future evidence | Evidence access | Revisit when | Decision it may change | Status |
+|---|---|---|---|---|---|---|
+| | | | | | | root / proposed / approved / rejected / retired |
+
+## Active Project Automations
+
+| Task | Evidence source | Runtime access / permission | When it runs | Notify when | Remain quiet when | Stop / expire when | Status |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | active / paused / retired |
+
+## Automation Evidence Access
+
+```yaml
+evidence_access:
+  what_it_needs:
+  where_it_reads_from:
+  available_at_runtime:
+  permission_scope:
+  fallback_if_unavailable:
+```
+
+Do not keep a blind automation. If future evidence is unavailable, use a manual
+checkpoint, identify a capability gap, or reject the Root.
+
+## Automation Review and Retirement
+
+Review, merge, narrow, pause, or retire a task when the project or decision ended,
+the watched condition cannot occur, another task covers it, the evidence route or
+permission disappeared, repeated runs cannot change action, or the user disables it.
+
+| Task or root | Keep / narrow / merge / retire | Why | Last reviewed | Next action |
+|---|---|---|---|---|
+| | | | | |
+
 ## Evidence Pointers
 
 - **Current plan / tasks:**
@@ -48,6 +89,7 @@ last_confirmed:
 - **Tests / verification:**
 - **Issues / incidents:**
 - **Latest CBD artifacts:**
+- **Automation task records:**
 
 ## Last Distillation Delta
 
@@ -62,6 +104,19 @@ stale: []
 unresolved: []
 ```
 
+## Last Automation Root Check
+
+```yaml
+automation_root_check:
+  repeated_or_future_signal:
+  future_evidence_will_exist:
+  evidence_is_accessible:
+  result_may_change_action:
+  safe_revisit_time_exists:
+  existing_task_already_covers_it:
+  durable_task_requires_authorization: true
+```
+
 ## Target Drift Check
 
 - **Still the same task?** yes / no / uncertain
@@ -69,4 +124,5 @@ unresolved: []
 - **Reopen full Intent Gate?** yes / no
 
 > Update and merge this profile after verified work. Do not append every run as a
-> new history section. Raw history belongs in the project's existing archive.
+> new history section. Raw history, rejected Roots, and retired task details belong
+> in the project's existing archive.
