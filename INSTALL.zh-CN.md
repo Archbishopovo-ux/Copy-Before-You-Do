@@ -2,12 +2,13 @@
 
 ## 当前版本
 
-CBD **0.6.3** 增加首次使用适配：安装后，Agent 必须主动带用户完成一次真实、低风险的 CBD，并留下能改变下一轮行为的轻量适配记录。仅被宿主发现，不等于已经完成本地适配。
+CBD **0.6.4** 增加 CBD Friends：一份少量、高兼容外部 MCP 与一个特殊 Skill 例外的推荐目录。CBD 优先复用宿主已经拥有的能力，只在真实能力缺口存在时推荐一个原项目，并且不会在没有单独授权时安装任何 Friend。
 
 CBD 是一个 Agent Skill 包。完整基础包包括：
 
 ```text
 SKILL.md
+CBD-FRIENDS.md
 host-adaptation-template.md
 global-local-profile-template.md
 project-local-profile-template.md
@@ -15,6 +16,8 @@ reference-map-template.md
 method-breakdown-template.md
 contract-template.md
 ```
+
+`CBD-FRIENDS.md` 只包含推荐、来源链接和调用边界，不复制任何第三方代码，也不会把 Friend 变成 CBD 的强制依赖。
 
 请把整个文件夹放到目标宿主真正读取的 Skill 目录中。安装后的父文件夹名称应为：
 
@@ -102,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\install-trae-cn.ps1 -Scope project
 C:\Users\<你的用户名>\.trae-cn\skills\copy-before-you-do\SKILL.md
 ```
 
-脚本会复制完整的七个基础文件，不会写入 `builtin_skills`。
+脚本会复制完整的八个基础文件，不会写入 `builtin_skills`。
 
 ### Trae 界面导入
 
@@ -120,7 +123,7 @@ C:\Users\<你的用户名>\.trae-cn\skills\copy-before-you-do\SKILL.md
 
 ```bash
 mkdir -p ~/.claude/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -131,7 +134,7 @@ cp SKILL.md host-adaptation-template.md \
 
 ```bash
 mkdir -p .claude/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -148,7 +151,7 @@ Codex 当前从项目的 `.agents/skills` 和用户的 `~/.agents/skills` 发现
 
 ```bash
 mkdir -p ~/.agents/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -159,7 +162,7 @@ cp SKILL.md host-adaptation-template.md \
 
 ```bash
 mkdir -p .agents/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -176,7 +179,7 @@ Cursor 的 Agent Skills 使用 `.cursor/skills`，不是 `.cursor/rules`。
 
 ```bash
 mkdir -p ~/.cursor/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -187,7 +190,7 @@ cp SKILL.md host-adaptation-template.md \
 
 ```bash
 mkdir -p .cursor/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -219,18 +222,20 @@ cp SKILL.md host-adaptation-template.md \
 宿主支持持久化指令时，可以加入一条精简规则：
 
 ```markdown
-## Copy Before You Do 0.6.3
+## Copy Before You Do 0.6.4
 
 首次安装后，主动带用户跑一次真实、低风险的 CBD。优先使用当前任务；没有任务就组合现有 MCP 或 Skills，再没有就运行“搜索前置 + 知识对照”，最后才 CBD 整个 Agent 工作环境。不要先扔给用户一张大问卷或菜单。
 
 搜索或行动前，先锁定用户真正要做什么。完整 CBD 必须实际搜索并打开外部参考，在结论中交付“你都搜了啥”和真实链接；没找到必须说明，不能把内部资料或用户反馈单独冒充 Copy。
+
+推荐 CBD Friend 前，先检查已有 MCP、Skills、连接器和宿主原生工具。搜索 MCP 是最先检查的通用能力缺口。只有当前或反复出现的真实工作被明显阻塞时，才推荐一个原项目，并且不能在没有单独授权时安装。
 
 第一次产生真实结果后，留下简短适配记录：用户纠正了什么、以后何时主动触发、权限边界在哪里、下一轮必须改变什么。复杂任务继续保留完整三件套。执行后验证、提纯并写回真正变化的内容。
 ```
 
 ## 验证安装
 
-先确认 `SKILL.md` 确实位于宿主原生 Skill 目录，再分别验证安装和首次适配：
+先确认 `SKILL.md` 和 `CBD-FRIENDS.md` 确实位于宿主原生 Skill 目录，再分别验证安装和首次适配：
 
 ```text
 宿主发现 Skill
@@ -239,11 +244,14 @@ cp SKILL.md host-adaptation-template.md \
 → 用户看到可观察结果，并有机会纠正
 → 轻量适配记录被写入
 → 外部参考链接可核验，或明确报告 Copy 未完成
+→ 推荐 Friend 前先检查宿主已有能力
 → 下一轮读取记录，并在需要处改变行为
 ```
 
 文件安装成功，指宿主确实发现 CBD。本地适配成功，必须满足：真实结果、用户纠正或接受、持久化写回，以及下一轮继承。
 
+安装 CBD 不会安装任何 Friend。Friend 是独立的外部项目，使用前需要重新检查当前状态并获得单独授权。
+
 ## 改它
 
-基础版可以改文件、合并结构、删掉宿主已覆盖的产物、换成原生记忆或数据库，也可以接入别的工具。最好的 CBD，永远贴着真实的用户、宿主、项目和工作流长。
+基础版可以改文件、合并结构、删掉宿主已覆盖的产物、换成原生记忆或数据库，也可以接入 Office Hour、Evals、Codegraph、Superpowers、MCP 或其他工具。最好的 CBD，永远贴着真实的用户、宿主、项目和工作流长。
