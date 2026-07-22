@@ -9,6 +9,7 @@ $skillName = "copy-before-you-do"
 $sourceRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $files = @(
     "SKILL.md",
+    "CBD-FRIENDS.md",
     "host-adaptation-template.md",
     "global-local-profile-template.md",
     "project-local-profile-template.md",

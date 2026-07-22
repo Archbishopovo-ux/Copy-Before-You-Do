@@ -4,39 +4,45 @@ description: >-
   Use CBD (Copy Before You Do) before meaningful execution to lock the user's actual
   goal, recover local reality, complete a proactive first-use adaptation, search and
   open traceable external references, reuse existing internal and external experience,
-  execute and verify, distill what changed, and make the next run inherit cleaner
-  knowledge. Trigger for explicit CBD, research,
-  comparison, architecture, implementation-route, product-direction, tool-selection,
-  complex, risky, unfamiliar, expensive, irreversible, or cross-module work, and for
-  phrases such as 先搜再动手, 有人做过吗, 先调研, 抄方案, 再 CBD 一下, 轻 CBD,
-  research first, copy before, existing solutions, and ground before build.
+  use bounded external Friends when a clear capability gap exists, execute and verify,
+  distill what changed, and make the next run inherit cleaner knowledge. Trigger for
+  explicit CBD, research, comparison, architecture, implementation-route,
+  product-direction, tool-selection, complex, risky, unfamiliar, expensive,
+  irreversible, or cross-module work, and for phrases such as 先搜再动手, 有人做过吗,
+  先调研, 抄方案, 再 CBD 一下, 轻 CBD, research first, copy before,
+  existing solutions, and ground before build.
 license: MIT
 compatibility: >-
   Compatible with Agent Skills hosts. Install into the host's native Skills
   directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and
   Trae CN locations.
 metadata:
-  version: "0.6.3"
+  version: "0.6.4"
   repository: "https://github.com/Archbishopovo-ux/Copy-Before-You-Do"
 ---
 
-# Copy Before You Do 0.6.3
+# Copy Before You Do 0.6.4
 
 > CBD。Copy Before You Do。翻译成人话：先抄，再造。
 
 ## Current Scope
 
-`0.6.3` adds mandatory first-use adaptation. CBD must not wait for a new user to
-already know when or how to invoke a methodology Skill. After installation, the
-agent actively guides one real, low-risk use, observes what the user corrects, and
-preserves a lightweight adaptation record that changes the next run.
+`0.6.4` adds CBD Friends: a small set of highly compatible external capabilities
+that CBD may recommend or orchestrate without absorbing them into the method.
 
-- recover the actual intent before searching or acting
-- actively create a real first-use opportunity instead of waiting for perfect input
-- fall back from a live task to tools, knowledge work, or the Agent setup itself
-- preserve a short first-use adaptation record
-- keep external Copy traceable and complex-task evidence complete
-- execute, verify, distill, and make the next run inherit the result
+- prefer MCP when the missing piece is a bounded capability
+- reuse an equivalent capability already present in the host
+- recommend one original project only when the gap materially blocks current or
+  repeated work
+- install or authorize durable access only with the user's permission
+- return control to CBD when the capability gap is filled
+- do not vendor, rename, imply ownership, or create a recursive Friend router
+- keep first-use adaptation, external Copy traceability, and complex-task evidence
+  requirements intact
+
+The reviewed initial set lives in `CBD-FRIENDS.md`. The catalog travels with the
+portable package, but it contains no third-party code and makes no Friend a mandatory
+dependency.
 
 ## Core
 
@@ -188,6 +194,62 @@ If the user postpones first use, respect that decision and record adaptation as
 deferred. Do not pretend local adaptation is complete, and do not nag on every turn;
 surface the invitation again when a suitable real task appears.
 
+## CBD Friends
+
+CBD Friends are external capabilities that complement CBD without becoming CBD.
+MCP is preferred when the missing piece is search, memory, current documentation,
+repository access, browser interaction, or another bounded tool capability. A Skill
+may still qualify when its interaction method is the capability itself.
+
+Use this simple route:
+
+```text
+inspect the host's existing capabilities
+→ identify one material capability gap
+→ use an equivalent already available, if present
+→ otherwise recommend one fitting original project
+→ obtain authorization for installation or durable access
+→ use it only as far as needed
+→ return control to CBD
+```
+
+Do not turn this into a large routing engine. Do not recursively search for a better
+Friend after a suitable one is found. Do not recommend a stack because it looks
+powerful. One clear gap, one fitting capability, then continue the real task.
+
+The initial reviewed categories are:
+
+- **Search MCP first**: reuse host-native search; otherwise consider one of the
+  reviewed search MCPs in `CBD-FRIENDS.md`
+- **Persistent memory**: for distilled knowledge and first-use adaptation that must
+  survive sessions
+- **Current technical documentation**: for version-sensitive APIs and libraries
+- **GitHub capability**: for repository, issue, pull request, Actions, and project work
+- **Browser verification**: when static search and documents cannot verify real page
+  behavior
+- **Deep intent grilling**: a rare Skill-shaped exception for explicit or repeated
+  large-task ambiguity
+
+Recommend a Friend when the user explicitly requests it, when an important current
+task is materially blocked without it, or when repeated real tasks reveal the same
+capability gap. Do not recommend one merely because it exists.
+
+When recommending a Friend, disclose:
+
+```yaml
+original_project:
+source:
+capability_gap:
+why_now:
+existing_host_equivalent_checked:
+permissions_or_cost:
+handoff_back_to_cbd:
+```
+
+The external project's current source, license, installation instructions, and
+permissions must be checked before use. Never silently install, vendor, rename, imply
+ownership, or make a Friend a mandatory CBD dependency.
+
 ## Phase -1: Mandatory Intent Gate
 
 For every meaningful CBD run, determine what the user is actually trying to do
@@ -252,6 +314,7 @@ Answer:
 5. Where should raw evidence be archived?
 6. Where should distilled global and project knowledge be maintained?
 7. Does recovered local reality agree with the Task Lock?
+8. Which capability gaps are real, and which are already covered by native tools?
 
 Do not create a parallel `.cbd/` system by default. Reuse native locations.
 
@@ -307,6 +370,7 @@ Keep only the guards the host's observed behavior still needs.
 | Trigger guard | forget CBD unless the user names it |
 | First-use guard | finish installation without actively guiding one real adaptation loop |
 | Coverage guard | skip independent references, treat local context as Copy, or stop at one convenient source |
+| Friend guard | rebuild a missing capability, ignore a native equivalent, or recommend a stack without a material gap |
 | Decision guard | collect references without changing or explaining the choice |
 | Execution gate | start before constraints and acceptance are clear |
 | Verification guard | treat plausibility as a successful result |
@@ -349,6 +413,11 @@ tools, methods, or claims about what others have done. Prefer:
 
 Open the reference itself. A search-result snippet, generated citation, remembered
 URL, or unvisited link does not count as an accessed reference.
+
+When the host lacks reliable external search and the task requires it, treat that as
+a material capability gap. Reuse an existing search connector or MCP when available;
+otherwise recommend one reviewed search MCP rather than substituting internal memory
+for Copy.
 
 A purely local or explicitly offline pass may still be useful when external evidence
 cannot materially change the decision. State that scope explicitly and do not call
@@ -403,6 +472,10 @@ Adopt → Extend → Compose → Rekreate → Build
 A technically strong reference that conflicts with local reality is not a fit.
 Record what was selected, what was rejected, and why.
 
+A Friend recommendation is also a reuse decision. Prefer the original project or a
+host-native equivalent. Do not rebuild a large capability inside CBD merely to avoid
+calling an external tool.
+
 ### 5. Freeze the execution boundary
 
 Preserve enough for the executor:
@@ -432,6 +505,11 @@ three roles remain complete, distinct, and recoverable.
 CBD feeds a grounded decision into the host's native workflow, then gets out of
 the way. Verification may be tests, user acceptance, observed output, business
 results, or another domain-appropriate check.
+
+A Friend does not receive broader authority than the underlying task. Read-only use
+may proceed within existing permissions. Installation, authentication, durable writes,
+messages, merges, releases, submissions, purchases, account changes, or other
+external mutations require the normal authorization boundary.
 
 A CBD run does not end at verification. When a task or meaningful stage reaches a
 clear boundary, continue through Phases 7-9 before declaring the run complete if
@@ -512,6 +590,9 @@ closing the task or moving to another one. When there is no meaningful delta, le
 profiles unchanged and state that no writeback was required. The human command is
 an explicit recovery or audit path, not the sole trigger for Phases 8-9.
 
+Repeated capability gaps may be distilled into a future Friend recommendation, but
+do not convert one successful use into a permanent default automatically.
+
 ### 10. Check target drift before another pass
 
 A later pass over the same task does not repeat the full Intent Gate by default.
@@ -544,6 +625,9 @@ CBD must remain able to:
 
 Office Hour may make these richer. CBD must remain coherent without it.
 
+CBD Friends follow the same principle. They may make a capability stronger, but CBD
+must remain coherent without any specific Friend installed.
+
 ## Artifact Weight Follows Task Complexity
 
 The user and agent decide whether the run is light or complex from the real task.
@@ -573,7 +657,10 @@ Stop and execute when one or more are true:
 For recursion-prone hosts, default to no more than three CBD passes unless the
 user asks for deeper research.
 
-## Install or Adapt CBD 0.6.3
+Friend discovery is not another CBD recursion loop. Stop looking once one suitable
+existing or recommended capability fills the material gap.
+
+## Install or Adapt CBD 0.6.4
 
 When explicitly installing or adapting CBD:
 
@@ -585,7 +672,12 @@ When explicitly installing or adapting CBD:
 6. add a minimal persistent trigger when authorized
 7. actively guide one real first-use adaptation through the fallback order
 8. preserve the lightweight First-Use Adaptation Record
-9. verify that the next run reads it and behaves differently where required
+9. inspect existing MCPs, Skills, and connectors before recommending a Friend
+10. verify that the next run reads the adaptation and behaves differently where required
+
+Do not install CBD Friends as part of CBD installation. Recommend an original Friend
+only when the user requests it or a real capability gap justifies it, then obtain
+separate authorization.
 
 File installation succeeds when the host discovers CBD. Local adaptation succeeds
 only after the user has experienced one real result and the next run inherits the
@@ -597,6 +689,7 @@ adaptation record.
 - **轻 CBD 一下**: recover intent and existing experience without forcing full artifacts
 - **再 CBD 一下**: find the weak layer, missing route, counterexample, failed assumption, or adaptation error
 - **CBD 一下这个决定**: audit the Task Lock, local fit, decision, and evidence
+- **给 CBD 找个朋友**: inspect existing capabilities, identify one material gap, and recommend one original project when justified
 - **开干**: freeze scope and enter execution
 - **把这次写回 CBD**: explicitly force or recover evidence preservation, distillation, and relevant profile writeback; it is not the only trigger
 - **CBD 一下你自己**: inspect host behavior and adjust guards from evidence
@@ -610,7 +703,12 @@ perfect local understanding, or first-run executability. First-use adaptation do
 not grant the agent permission to invent the user's goals or perform irreversible
 setup without authorization.
 
-For a complete run, it guarantees that external references were actually searched,
+CBD Friends are external projects. Their availability, behavior, pricing, licenses,
+security, permissions, and maintenance may change. CBD must inspect the original
+project before current use, preserve attribution, and never imply ownership or
+silently install it.
+
+For a complete run, CBD guarantees that external references were actually searched,
 opened, and disclosed through real links, or that failure to find one was explicitly
 reported without pretending the Copy step was complete.
 
@@ -619,4 +717,5 @@ It guarantees presence and traceability, not truth.
 Its disciplined empirical question is:
 
 > **What are we actually doing, what real references did we open, what fit locally,
-> what happened, what was distilled, and what should the next run inherit?**
+> which capability gap was real, what happened, what was distilled, and what should
+> the next run inherit?**
