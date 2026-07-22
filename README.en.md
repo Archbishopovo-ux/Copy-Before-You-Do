@@ -27,46 +27,40 @@ CBD. The full origin is still here:
 
 ---
 
-## Current Version: 0.6.4
+## Current Version: 0.6.5
 
-`0.6.4` adds **CBD Friends**: a small set of external capabilities that strongly
-complement CBD without being absorbed into the method.
+`0.6.5` teaches CBD to return.
 
-CBD does not copy these projects into the repository or pretend they are native
-modules. It first reuses an equivalent capability already available in the host.
-Only when a real gap remains does it recommend the original project, and any
-installation or durable access still requires user authorization. Once the gap
-is filled, control returns to CBD.
+During real work, CBD may notice that a decision cannot be completed until future
+evidence exists. It does not interrupt the current task with a new research branch.
+Instead, it preserves a lightweight **Automation Root** and re-evaluates it during the
+normal distillation boundary.
 
-MCP is the preferred shape because it usually contributes one bounded capability,
-such as search, memory, documentation, repository access, or browser verification,
-without putting a second methodology in the driver's seat. Skills remain rare,
-interaction-shaped exceptions.
+A root becomes a candidate task only when future evidence is expected to exist, the
+future runtime can actually access it, and the result may change action. Durable task
+creation still requires user authorization. No meaningful delta means no notification,
+and a task should stop when its decision or project ends.
 
-The first reviewed Friends include:
+CBD has three representative native automation behaviors:
 
-- Search MCP tiers: AnySearch for a lightweight free entry; OneSearch for Chinese
-  and multi-provider discovery; SearXNG for long-term self-hosting; Exa, Tavily,
-  Zhipu, and Bocha for serious research when the task justifies them
-- Basic Memory for persistent knowledge and memory
-- Context7 for current, version-specific technical documentation
-- GitHub MCP Server for repositories, issues, pull requests, and project work
-- Playwright MCP for real browser interaction and verification
-- Pi Grill Me as a special Skill-shaped exception for deep intent clarification on
-  unusually large tasks
+- **Verified frontier assimilation** learns from implemented or validated changes that
+  may alter current methods or decisions
+- **Internal forge** revisits the reasons, scale, and applicability of existing rules
+- **Reality recheck** revisits a previous recommendation after execution produced
+  observable results
 
-Search Friends are not installed as a stack by default. Reuse host-native search
-first, then choose the cheapest sufficient route. Escalate to paid deep search,
-extraction, or crawling only when lighter routes leave a decision-changing evidence
-gap or the user explicitly requests serious research.
+The user does not need to learn task-design mechanics. The Agent recognizes repeated,
+waiting, expiring, and stage-bound signals, then presents a compact task that can be
+approved, edited, or rejected.
 
-See [CBD Friends](CBD-FRIENDS.md) for sources, fit, and boundaries.
+See [CBD Automations](CBD-AUTOMATIONS.md) for the operating rules and
+[0.6.5 Design Intent](design-intent/0.6.5.md) for the reasoning behind them.
 
 This is a seed. It was never meant to become a uniform.
 
 It leaves behind a chain that can be questioned: what mattered, what was read,
-why one path won, what reality did to the decision, and what the next pass
-inherits.
+why one path won, what reality did to the decision, what the next pass inherits,
+and which future evidence is worth returning for.
 
 Rename the files. Break up the folders. Let the templates disappear into a
 project's own memory. Someone will reduce CBD to a quiet heartbeat. If it still
@@ -117,6 +111,27 @@ rename third-party projects as if CBD owned them.
 
 ---
 
+## How Automations Grow
+
+```text
+a future-return signal appears during current work
+→ preserve one root without interrupting execution
+→ recheck it during distillation
+→ discard it when no future evidence will exist
+→ reject a blind task when evidence will be inaccessible
+→ propose a candidate only when the result may change action
+→ create it after user authorization
+→ remain quiet without meaningful change
+```
+
+An ordinary closeout should propose at most one new root. Not every repeated behavior
+needs automation, and not every unresolved question deserves scheduled rethinking.
+
+See [Automation Roots](examples/automation-roots.md) for compact examples and failure
+boundaries.
+
+---
+
 ## Evals: 001 through 009
 
 Nine evidence sets live here: comparisons, failures, re-evaluations, and a few
@@ -128,6 +143,18 @@ leave the process visible: which inputs changed a decision, which effort only
 looked busy, and where a ritual quietly replaced understanding.
 
 Start in [evals/](evals/). Do not only read the conclusion.
+
+---
+
+## Design Intent Must Survive
+
+Every version update must leave one document under [`design-intent/`](design-intent/).
+It is not a changelog. It preserves the problem, governing proposition, rejected
+alternatives, boundaries, deliberate non-goals, and empirical questions that later
+Evals should challenge.
+
+When the implementation changes but its reason survives only in one conversation, the
+version is not complete.
 
 ---
 
@@ -147,6 +174,7 @@ strong enough to overturn an old claim, bring it back. There is a
 | --- | --- |
 | `SKILL.md` | The CBD skill itself |
 | `CBD-FRIENDS.md` | External MCP / Skill Friends, sources, fit, and boundaries |
+| `CBD-AUTOMATIONS.md` | Automation Roots, task judgment, silence, evidence, and permission boundaries |
 | `INSTALL.md` / `INSTALL.zh-CN.md` | Installation notes |
 | `reference-map-template.md` | Reference map |
 | `method-breakdown-template.md` | Method breakdown |
@@ -155,7 +183,8 @@ strong enough to overturn an old claim, bring it back. There is a
 | `global-local-profile-template.md` | Global distilled-profile template |
 | `project-local-profile-template.md` | Project distilled-profile template |
 | `evals/` | Experimental material for 001–009 |
-| `examples/` | Origin, first-use adaptation, and other short cases |
+| `examples/` | Origin, first-use adaptation, automation roots, and other short cases |
+| `design-intent/` | Required design intent for each version update |
 
 Read [INSTALL.md](INSTALL.md) / [INSTALL.zh-CN.md](INSTALL.zh-CN.md).
 
