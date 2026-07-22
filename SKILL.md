@@ -40,8 +40,9 @@ that CBD may recommend or orchestrate without absorbing them into the method.
 - keep first-use adaptation, external Copy traceability, and complex-task evidence
   requirements intact
 
-The reviewed initial set lives in `CBD-FRIENDS.md`. It is a maintained recommendation
-surface, not part of the portable CBD package and not a mandatory dependency list.
+The reviewed initial set lives in `CBD-FRIENDS.md`. The catalog travels with the
+portable package, but it contains no third-party code and makes no Friend a mandatory
+dependency.
 
 ## Core
 
