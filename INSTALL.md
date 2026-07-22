@@ -2,12 +2,13 @@
 
 ## Current Version
 
-CBD **0.6.3** adds mandatory first-use adaptation. After installation, the agent must actively guide one real, low-risk CBD use and preserve a lightweight adaptation record that changes the next run. File discovery alone is not local adaptation.
+CBD **0.6.4** adds CBD Friends: a small catalog of highly compatible external MCPs and one special Skill-shaped exception. CBD prefers capabilities already present in the host, recommends one original project only when a real capability gap exists, and never installs Friends without separate user authorization.
 
 CBD is an Agent Skill package. The portable package is:
 
 ```text
 SKILL.md
+CBD-FRIENDS.md
 host-adaptation-template.md
 global-local-profile-template.md
 project-local-profile-template.md
@@ -15,6 +16,8 @@ reference-map-template.md
 method-breakdown-template.md
 contract-template.md
 ```
+
+`CBD-FRIENDS.md` contains recommendations and links only. It does not vendor third-party code or make any Friend a mandatory dependency.
 
 Install the whole folder under the native Skills directory used by the target host. The installed parent folder should be named:
 
@@ -102,7 +105,7 @@ The expected global file is:
 C:\Users\<user>\.trae-cn\skills\copy-before-you-do\SKILL.md
 ```
 
-The script copies the complete seven-file package and never writes to `builtin_skills`.
+The script copies the complete eight-file package and never writes to `builtin_skills`.
 
 ### UI import
 
@@ -120,7 +123,7 @@ Personal installation:
 
 ```bash
 mkdir -p ~/.claude/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -131,7 +134,7 @@ Project installation:
 
 ```bash
 mkdir -p .claude/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -148,7 +151,7 @@ Personal installation:
 
 ```bash
 mkdir -p ~/.agents/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -159,7 +162,7 @@ Project installation:
 
 ```bash
 mkdir -p .agents/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -176,7 +179,7 @@ Personal installation:
 
 ```bash
 mkdir -p ~/.cursor/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -187,7 +190,7 @@ Project installation:
 
 ```bash
 mkdir -p .cursor/skills/copy-before-you-do/
-cp SKILL.md host-adaptation-template.md \
+cp SKILL.md CBD-FRIENDS.md host-adaptation-template.md \
    global-local-profile-template.md project-local-profile-template.md \
    reference-map-template.md method-breakdown-template.md \
    contract-template.md \
@@ -228,11 +231,13 @@ Recommended behavior:
 Where the host supports persistent instructions, add a compact rule such as:
 
 ```markdown
-## Copy Before You Do 0.6.3
+## Copy Before You Do 0.6.4
 
 After first installation, actively guide one real, low-risk CBD use. Prefer a current task; otherwise compose existing MCPs or Skills, run search plus knowledge comparison, or CBD the Agent setup itself. Do not begin with a large questionnaire or menu.
 
 Before searching or acting, lock what the user is actually trying to do. A complete CBD run must actually search and open external references, then disclose `What did you search?` with real links. If no valid external reference is found, say so; do not treat local artifacts or user feedback alone as Copy.
+
+Inspect existing MCPs, Skills, connectors, and host-native tools before recommending a CBD Friend. Search MCP is the first general capability gap to check. Recommend one original project only when the gap materially blocks current or repeated work, and never install it without separate user authorization.
 
 After the first result, preserve a short adaptation record with observed corrections, triggers, permission boundaries, and what the next run must change. For complex tasks, preserve the full three-piece evidence set. After execution, verify, distill, and write back the meaningful delta.
 ```
@@ -254,7 +259,7 @@ Keywords include:
 
 ## Verify the Installation
 
-Confirm the actual `SKILL.md` exists in the host's native directory, then verify both installation and first-use adaptation:
+Confirm the actual `SKILL.md` and `CBD-FRIENDS.md` exist in the host's native directory, then verify installation and first-use adaptation:
 
 ```text
 host discovers the Skill
@@ -263,10 +268,13 @@ host discovers the Skill
 → user sees an observable result and can correct it
 → a lightweight adaptation record is written
 → external reference links are verifiable, or incomplete Copy is reported explicitly
+→ existing host capabilities are checked before any Friend recommendation
 → the next run reads the record and behaves differently where required
 ```
 
 File installation succeeds when the host discovers CBD. Local adaptation succeeds only after one real result, user correction or acceptance, persistent writeback, and next-run inheritance.
+
+Installing CBD does not install any Friend. A Friend is a separate external project and requires its own current review and authorization.
 
 ## Adapt It
 
@@ -275,7 +283,7 @@ The base version may be freely changed:
 - rename or merge files
 - remove artifacts already covered by the host
 - replace Markdown with native memory or databases
-- integrate Office Hour, Evals, Codegraph, Superpowers, or other tools
+- integrate Office Hour, Evals, Codegraph, Superpowers, MCPs, or other tools
 - change prompts, guards, source routes, and distillation rules
 
 The best CBD is the version fitted to the actual user, host, project, and workflow.
