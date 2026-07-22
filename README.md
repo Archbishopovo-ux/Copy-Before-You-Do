@@ -32,12 +32,14 @@ MCP 是默认优先形态。它通常只补搜索、记忆、文档、项目或�
 
 首批 Friends 包括：
 
-- 搜索 MCP：Exa 或 Tavily，二选一，不默认全装
+- 搜索 MCP 分层：AnySearch 做轻量免费入口；OneSearch 做中文和多引擎聚合；SearXNG 做长期自建；Exa、Tavily、智谱和博查留给严肃研究
 - Basic Memory：持久知识与记忆
 - Context7：当前版本的技术文档
 - GitHub MCP Server：仓库、Issue、PR 和项目操作
 - Playwright MCP：真实网页交互与验证
 - Pi Grill Me：大型任务深层意图澄清的特殊 Skill 例外
+
+搜索不默认一次装一排。优先宿主已有能力，再用最低成本且足够的路线；只有轻量路线留下关键证据缺口，或用户明确要求认真研究时，才升级到付费深搜、抓取和爬取。
 
 完整说明、来源和边界见：[CBD Friends](CBD-FRIENDS.md)。
 
