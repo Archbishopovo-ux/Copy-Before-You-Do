@@ -12,11 +12,13 @@ The document is not a changelog. It should preserve:
 - what the version intentionally does not solve
 - the empirical questions that later Evals should challenge
 
-Use the version number as the filename, for example:
+Use the version number as the filename.
 
-```text
-design-intent/0.6.5.md
-```
+## Current documents
+
+- [`0.6.3.md`](0.6.3.md): installation is not adaptation; CBD must actively guide one real first use
+- [`0.6.4.md`](0.6.4.md): external capabilities may fill one clear gap without being absorbed into CBD
+- [`0.6.5.md`](0.6.5.md): preserve future-return signals and create quiet evidence-bearing automations only when justified
 
 A release-facing change is incomplete when the implementation changed but its design
 intent exists only in a transient conversation.
