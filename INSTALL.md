@@ -2,7 +2,7 @@
 
 ## Current Version
 
-CBD **0.6.2.2** is a process compatibility patch. A complete CBD run must disclose the external references actually opened during the run with real links; local artifacts and user feedback cannot by themselves stand in for Copy.
+CBD **0.6.3** adds mandatory first-use adaptation. After installation, the agent must actively guide one real, low-risk CBD use and preserve a lightweight adaptation record that changes the next run. File discovery alone is not local adaptation.
 
 CBD is an Agent Skill package. The portable package is:
 
@@ -228,13 +228,13 @@ Recommended behavior:
 Where the host supports persistent instructions, add a compact rule such as:
 
 ```markdown
-## Copy Before You Do 0.6.2.2
+## Copy Before You Do 0.6.3
 
-For complex, risky, unfamiliar, architectural, or cross-module work, run CBD before significant execution.
+After first installation, actively guide one real, low-risk CBD use. Prefer a current task; otherwise compose existing MCPs or Skills, run search plus knowledge comparison, or CBD the Agent setup itself. Do not begin with a large questionnaire or menu.
 
-Before searching, lock what the user is actually trying to do. Read the native global profile, project profile, and current project truth. A complete CBD run must actually search and open external references, then disclose `What did you search?` with real links. If no valid external reference is found, say so; do not treat local artifacts or user feedback alone as Copy.
+Before searching or acting, lock what the user is actually trying to do. A complete CBD run must actually search and open external references, then disclose `What did you search?` with real links. If no valid external reference is found, say so; do not treat local artifacts or user feedback alone as Copy.
 
-After execution, verify the result, preserve raw evidence, apply a Distillation Delta, and update the relevant global and/or project profile. Before another pass, check whether the target is still the same.
+After the first result, preserve a short adaptation record with observed corrections, triggers, permission boundaries, and what the next run must change. For complex tasks, preserve the full three-piece evidence set. After execution, verify, distill, and write back the meaningful delta.
 ```
 
 ## Trigger Conditions
@@ -254,18 +254,19 @@ Keywords include:
 
 ## Verify the Installation
 
-Confirm the actual `SKILL.md` exists in the host's native directory, then run one real task and verify the full loop:
+Confirm the actual `SKILL.md` exists in the host's native directory, then verify both installation and first-use adaptation:
 
 ```text
 host discovers the Skill
 → model reads the Skill
-→ CBD triggers
+→ agent actively selects one real first-use route
+→ user sees an observable result and can correct it
+→ a lightweight adaptation record is written
 → external reference links are verifiable, or incomplete Copy is reported explicitly
-→ execution and verification
-→ next-run recovery
+→ the next run reads the record and behaves differently where required
 ```
 
-Installation is not successful merely because the model says it understands CBD. It is successful when the Skill is discoverable, can trigger, and the next run inherits the distilled result.
+File installation succeeds when the host discovers CBD. Local adaptation succeeds only after one real result, user correction or acceptance, persistent writeback, and next-run inheritance.
 
 ## Adapt It
 
