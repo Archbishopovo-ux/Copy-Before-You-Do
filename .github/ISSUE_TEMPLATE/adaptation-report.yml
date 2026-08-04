@@ -1,0 +1,71 @@
+name: Host adaptation report
+description: Share how CBD changed after entering a real agent host.
+title: "[Adaptation]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CBD is a seed, not a uniform. Different-looking adaptations are welcome when the changed conditions and evidence are visible.
+
+  - type: input
+    id: cbd_version
+    attributes:
+      label: CBD seed version
+      placeholder: "0.6.5"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Host and model
+      description: Name the agent host, model, and relevant version when known.
+      placeholder: "Claude Code + model name / Codex / Cursor / Trae / custom host"
+    validations:
+      required: true
+
+  - type: textarea
+    id: existing_system
+    attributes:
+      label: What already existed before CBD?
+      description: Describe existing identity, memory, permissions, Skills, tools, workflows, archives, or task systems that CBD had to respect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: adaptation
+    attributes:
+      label: What did the host reuse, add, change, or remove?
+      description: Include anything deleted because the host already covered it. Do not report file copying as adaptation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: natural_use
+    attributes:
+      label: Natural-use evidence
+      description: Describe a real task where the adapted CBD changed or correctly avoided changing behavior. Include the task, result, corrections, and verification.
+    validations:
+      required: true
+
+  - type: textarea
+    id: replaceability
+    attributes:
+      label: Minimal-prompt comparison
+      description: When available, compare the base host, the base host plus one short reminder, and the CBD adaptation. Include total cost, rounds, rework, or final acceptance rather than only first-response quality.
+
+  - type: textarea
+    id: retired
+    attributes:
+      label: What should be narrowed, retired, or tested next?
+      description: Record weak rules, over-triggering, missing behavior, model sensitivity, and unresolved claims.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed credentials, personal data, private URLs, customer data, machine-specific secrets, and material I cannot publish.
+          required: true
