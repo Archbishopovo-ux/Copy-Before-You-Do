@@ -1,0 +1,89 @@
+name: CBD behavior report
+description: Report a missed trigger, over-trigger, wrong route, permission problem, or failed writeback.
+title: "[Behavior]: "
+body:
+  - type: dropdown
+    id: behavior_type
+    attributes:
+      label: What kind of behavior failed?
+      options:
+        - CBD failed to trigger when it should have
+        - CBD triggered too heavily for a simple task
+        - External Copy was needed but did not happen
+        - Local reality or prior experience was ignored
+        - The selected reuse route did not fit local conditions
+        - Verification was weak or missing
+        - Distillation or next-run inheritance failed
+        - A Friend recommendation duplicated existing capability
+        - An automation was noisy, blind, unauthorized, or failed to stop
+        - Installation or Skill discovery failed
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: CBD version
+      placeholder: "0.6.5"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: Host, model, and version
+      placeholder: "Claude Code / Codex / Cursor / Trae / custom host + model"
+    validations:
+      required: true
+
+  - type: textarea
+    id: task
+    attributes:
+      label: Original natural-language task
+      description: Preserve the request as closely as possible. Do not rewrite it into an ideal test prompt.
+    validations:
+      required: true
+
+  - type: textarea
+    id: available_context
+    attributes:
+      label: What could the agent actually read or use?
+      description: Include relevant local files, memory, tools, permissions, and external access. Mark anything inferred rather than confirmed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and evidence
+      description: Include outputs, logs, references opened, tests, user corrections, costs, and final outcome when available.
+    validations:
+      required: true
+
+  - type: textarea
+    id: minimal_reminder
+    attributes:
+      label: Did one short reminder change the result?
+      description: When practical, record whether the same host improved after a minimal reminder such as “inspect existing work and verify assumptions before acting.”
+
+  - type: textarea
+    id: proposed_scope
+    attributes:
+      label: Suggested correction boundary
+      description: What should be changed, narrowed, downgraded, or retired? Avoid proposing a global rule from one case without naming the uncertainty.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed credentials, personal data, private URLs, customer data, machine-specific secrets, and material I cannot publish.
+          required: true

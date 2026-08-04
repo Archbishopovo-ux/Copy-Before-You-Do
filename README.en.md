@@ -1,7 +1,28 @@
 # Copy Before You Do
 
-> CBD, short for Copy Before You Do.  
-> In plain language: **copy first, then make it yours.**
+[简体中文](README.md) | **English**
+
+> **Has anyone done this already?**
+>
+> **Copy first. Build second.**
+
+**Copy Before You Do (CBD)** is a host-adaptive Agent Skill seed. Before an AI agent begins complex, unfamiliar, expensive, risky, or cross-module work, CBD helps it recover the real goal and local reality, inspect internal and external experience, choose between Adopt, Extend, Compose, Rekreate, and Build, verify the result, and retain what actually changed for the next run.
+
+CBD is designed for Claude Code, Codex, Cursor, Trae, and other compatible Agent Skills hosts.
+
+## Start here
+
+Inspect the installable Skill package:
+
+```bash
+npx skills add Archbishopovo-ux/Copy-Before-You-Do --list
+```
+
+Then follow [INSTALL.md](INSTALL.md), or give the whole seed folder to your agent with one instruction:
+
+> Read this seed, adapt it to your own host, identity, memory, permissions, and workflow without overwriting working local mechanisms, then use it normally.
+
+That is the intended user experience. You do not need to learn a command system or run a benchmark first. Small and reversible work should stay small. CBD should become part of how the agent works, not an extra ceremony placed in front of every task.
 
 > No standard answer lives here.  
 > See what you make of it.

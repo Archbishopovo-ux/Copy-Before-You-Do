@@ -1,7 +1,28 @@
 # Copy Before You Do
 
-> 简称 CBD。全称 Copy Before You Do。  
-> 翻译成人话：**先抄，再造。**
+**简体中文** | [English](README.en.md)
+
+> **有人做过吗？**
+>
+> **先抄，再造。**
+
+**Copy Before You Do，简称 CBD**，是一颗可由宿主自行适配的 Agent Skill 种子。它让 Agent 在开始复杂、陌生、高风险、昂贵或跨模块任务前，先恢复真正目标与本地现实，查看内部和外部已有经验，再决定 Adopt、Extend、Compose、Rekreate 或 Build，执行并验证，最后把真正有效的变化留给下一轮。
+
+适用于 Claude Code、Codex、Cursor、Trae，以及其他兼容 Agent Skills 的宿主。
+
+## 直接开始
+
+先查看仓库中可安装的 Skill：
+
+```bash
+npx skills add Archbishopovo-ux/Copy-Before-You-Do --list
+```
+
+随后按 [INSTALL.zh-CN.md](INSTALL.zh-CN.md) 安装，或直接把整个种子文件夹交给你的 Agent，并告诉它：
+
+> 读取这颗种子，结合你自己的宿主、身份、记忆、权限和工作方式完成适配，不要覆盖已有机制，然后正常使用。
+
+这就是预期用法。你不需要先学一套命令，也不需要专门拿项目做测试。小事仍然应该小做，CBD 不该变成每个任务前额外举行的一套仪式。
 
 > 这里没有标准答案。  
 > 你会不会把它用成自己的东西？
