@@ -1,31 +1,176 @@
-# Copy Before You Do
+<p align="center">
+  <img src="docs/assets/the-archbishop-logo.svg" alt="The Archbishop Nathaniel" width="360" />
+</p>
 
-**简体中文** | [English](README.en.md)
+<h1 align="center">Copy Before You Do</h1>
 
-> **有人做过吗？**
->
-> **先抄，再造。**
+<p align="center">
+  <strong>有人做过吗？</strong><br/>
+  <strong>先抄，再造。</strong>
+</p>
 
-**Copy Before You Do，简称 CBD**，是一颗可由宿主自行适配的 Agent Skill 种子。它让 Agent 在开始复杂、陌生、高风险、昂贵或跨模块任务前，先恢复真正目标与本地现实，查看内部和外部已有经验，再决定 Adopt、Extend、Compose、Rekreate 或 Build，执行并验证，最后把真正有效的变化留给下一轮。
+<p align="center">
+  <a href="README.en.md">English</a>
+  ·
+  <strong>简体中文</strong>
+</p>
 
-适用于 Claude Code、Codex、Cursor、Trae，以及其他兼容 Agent Skills 的宿主。
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.6.5-111111?style=flat-square" alt="version 0.6.5" />
+  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license" />
+  <img src="https://img.shields.io/badge/type-Agent%20Skill%20Seed-111111?style=flat-square" alt="Agent Skill Seed" />
+  <img src="https://img.shields.io/badge/adaptation-host--adaptive-111111?style=flat-square" alt="host adaptive" />
+</p>
+
+> **Copy Before You Do，简称 CBD**，是一颗可由宿主自行适配的 Agent Skill 种子。  
+> 它让 Agent 在开始复杂、陌生、高风险、昂贵或跨模块任务前，先恢复真正目标与本地现实，查看内部和外部已有经验，再决定 **Adopt / Extend / Compose / Rekreate / Build**，执行并验证，最后把真正有效的变化留给下一轮。
+
+## 一眼看懂
+
+| 你关心什么 | CBD 怎么回答 |
+| --- | --- |
+| 它是什么？ | 一颗让 Agent **先看已有成果、再决定怎么做** 的 Skill 种子 |
+| 怎么开始？ | 安装后，把它交给你的 Agent，让它**结合自己的宿主完成适配** |
+| 需要学新命令吗？ | **不需要。** 继续正常使用你的 Agent |
+| 每次都跑完整流程吗？ | **不。** 小事应该小做，复杂任务才进入更深的 CBD |
+| 它是标准答案吗？ | **不是。** 它是种子，不是制服，可以压缩、删改、替换与废止 |
 
 ## 直接开始
 
-先查看仓库中可安装的 Skill：
+### 1）先看仓库里有哪些可安装内容
 
 ```bash
 npx skills add Archbishopovo-ux/Copy-Before-You-Do --list
 ```
 
-随后按 [INSTALL.zh-CN.md](INSTALL.zh-CN.md) 安装，或直接把整个种子文件夹交给你的 Agent，并告诉它：
+### 2）安装
+
+按 [INSTALL.zh-CN.md](INSTALL.zh-CN.md) 安装，或者把整个种子文件夹交给你的 Agent。
+
+### 3）只说这一句就够
 
 > 读取这颗种子，结合你自己的宿主、身份、记忆、权限和工作方式完成适配，不要覆盖已有机制，然后正常使用。
 
-这就是预期用法。你不需要先学一套命令，也不需要专门拿项目做测试。小事仍然应该小做，CBD 不该变成每个任务前额外举行的一套仪式。
+这就是预期用法。你不需要先学一套命令，也不需要专门拿项目做测试。  
+**CBD 不该变成每个任务前额外举行的一套仪式。**
+
+---
+
+## 它到底改变了什么
+
+### 没有 CBD 时
+
+- Agent 直接开工
+- 从零设计本可复用的东西
+- 晚一点才发现本地现实、已有能力或外部约束没接住
+- 返工、重搜、重构、重解释
+
+### 有 CBD 时
+
+Agent 会先问：
+
+1. **你现在真正要做什么？**
+2. **本地已经有什么？**
+3. **别人或过去的自己做过吗？**
+4. **应该 Adopt、Extend、Compose、Rekreate，还是只能 Build？**
+5. **做完后什么值得被下一轮继承？**
+
+它不是为了让模型多想一轮，而是为了：
+
+> **少白想、少白做、少返工。**
+
+---
+
+## CBD 怎么工作
+
+```text
+intent lock
+→ local reality
+→ traceable existing experience
+→ locally adapted decision
+→ execution
+→ verification
+→ explicit distillation
+→ future-return check
+→ profile writeback or authorized automation
+→ better next reuse
+```
+
+你可以把它理解成一条持续演化的工作回路：
+
+- **先锁定真正目标**
+- **先恢复本地现实**
+- **先找已有经验**
+- **再决定怎么做**
+- **做完一定验证**
+- **只把真的有用的变化留给下一轮**
+
+---
+
+## CBD 不是这些东西
+
+- 不是“每次都必须完整跑一遍”的流程仪式
+- 不是“搜三篇文章再干活”的搜索 KPI
+- 不是固定提示词模板包
+- 不是要求所有 Agent 都变成同一种人格
+- 不是禁止原创，而是反对**无必要的从零开始**
+
+---
+
+## 这是一颗种子，不是制服
 
 > 这里没有标准答案。  
 > 你会不会把它用成自己的东西？
+
+CBD 公开的是一颗可以继续长的种子，而不是最终答案。你可以：
+
+- 重命名文件
+- 合并到原生记忆系统
+- 删除已经被宿主覆盖的部分
+- 缩短成更轻的版本
+- 加入新的验证方式
+- 用证据推翻旧规则
+
+如果半年后它还和基础版一模一样，反而有点可惜。
+
+---
+
+## 适用于哪些宿主
+
+当前安装与文档直接覆盖：
+
+- Claude Code
+- Codex
+- Cursor
+- Trae
+- Trae CN
+- 以及其他兼容 Agent Skills 的宿主
+
+安装路径与方式见：
+
+- [INSTALL.zh-CN.md](INSTALL.zh-CN.md)
+- [INSTALL.md](INSTALL.md)
+
+---
+
+## 第一次怎么用
+
+```text
+有正在做的真实任务
+→ 直接 CBD 这个任务
+
+没有任务，但有 MCP / Skills / 工具
+→ 自组合一条低风险工作流并跑一次
+
+没有合适工具组合，但有长期关注主题
+→ 搜索前置 + CBD 对照 + 知识库写回
+
+什么都没有，也不知道要什么
+→ CBD 整个 Agent setup
+→ 建立最小用户理解、记忆落点、项目落点和第一条工作流
+```
+
+短案例见：[首次使用适配](examples/first-use-adaptation.md)。
 
 ---
 
@@ -60,35 +205,6 @@ CBD 自身有三个代表性自动化行为：
 用户不需要先学习如何设计自动化。模型从重复、等待、过期和阶段节点中识别候选，再在提纯阶段形成任务合同。
 
 完整规则见：[CBD Automations](CBD-AUTOMATIONS.md)。设计理由见：[0.6.5 设计意图](design-intent/0.6.5.md)。
-
-这是一颗种子，没打算做制服。
-
-它留下了一条能被追问的链：真正要做什么、看过什么、为什么选这条路、现实最后怎样、下一次继承了什么，以及未来什么证据值得让它回来。
-
-文件名可以改，目录可以拆，模板可以消失。有人会把它嵌进项目记忆，有人会把它炼成一条短短的心跳。半年以后还和基础版一模一样，反而有点可惜。
-
----
-
-## 第一次怎么用
-
-```text
-有正在做的真实任务
-→ 直接 CBD 这个任务
-
-没有任务，但有 MCP / Skills / 工具
-→ 自组合一条低风险工作流并跑一次
-
-没有合适工具组合，但有长期关注主题
-→ 搜索前置 + CBD 对照 + 知识库写回
-
-什么都没有，也不知道要什么
-→ CBD 整个 Agent setup
-→ 建立最小用户理解、记忆落点、项目落点和第一条工作流
-```
-
-不是先让用户填一张偏好表。先让用户看到真实结果，他才知道哪里顺、哪里烦、哪里越权、哪里应该更主动。
-
-短案例见：[首次使用适配](examples/first-use-adaptation.md)。
 
 ---
 
