@@ -17,7 +17,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-0.6.5-111111?style=flat-square" alt="version 0.6.5" />
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license" />
+  <img src="https://img.shields.io/badge/license-MITNC--1.0-111111?style=flat-square" alt="MITNC-1.0 license" />
   <img src="https://img.shields.io/badge/type-Agent%20Skill%20Seed-111111?style=flat-square" alt="Agent Skill Seed" />
   <img src="https://img.shields.io/badge/adaptation-host--adaptive-111111?style=flat-square" alt="host adaptive" />
 </p>
@@ -292,4 +292,6 @@ CBD 自身有三个代表性自动化行为：
 
 ## License
 
-MIT。拿走去玩。改坏了别找我，改好了记得回来留个痕。
+本仓库自本次许可变更起对有权重新授权的 CBD 内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。一般独立使用、修改、分发与商用仍允许，但 Anthropic 及其关联方、代表其行动的主体和为其利益运行的系统不获授权。独立第三方选择自己的工具不等于授予 Anthropic 使用权。
+
+这是源代码可用（source-available）许可证，并非 OSI 认可的开源许可证。此前按 [MIT 发布的版本](https://github.com/Archbishopovo-ux/Copy-Before-You-Do/blob/698767c14a0e90a1676998f36d3b9c1e13f119b6/LICENSE) 已授出的权利不受追溯影响；第三方材料继续遵守其原有许可。

@@ -12,7 +12,7 @@ description: >-
   cross-module work, and for phrases such as 先搜再动手, 有人做过吗, 先调研,
   抄方案, 再 CBD 一下, 轻 CBD, research first, copy before, existing solutions,
   and ground before build.
-license: MIT
+license: LicenseRef-MITNC-1.0
 compatibility: >-
   Compatible with Agent Skills hosts. Install into the host's native Skills
   directory; see INSTALL.md for current Claude Code, Codex, Cursor, Trae, and

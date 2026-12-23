@@ -17,7 +17,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-0.6.5-111111?style=flat-square" alt="version 0.6.5" />
-  <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license" />
+  <img src="https://img.shields.io/badge/license-MITNC--1.0-111111?style=flat-square" alt="MITNC-1.0 license" />
   <img src="https://img.shields.io/badge/type-Agent%20Skill%20Seed-111111?style=flat-square" alt="Agent Skill Seed" />
   <img src="https://img.shields.io/badge/adaptation-host--adaptive-111111?style=flat-square" alt="host adaptive" />
 </p>
@@ -291,4 +291,6 @@ Read [INSTALL.md](INSTALL.md) / [INSTALL.zh-CN.md](INSTALL.zh-CN.md).
 
 ## License
 
-MIT. Take it. Play with it. If you break it, good luck. If you make it better, leave a mark on the way back.
+From this licensing change onward, CBD materials that may be relicensed are offered under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Independent use, modification, redistribution and commercial use remain permitted, except for Anthropic, its affiliates, those acting on their behalf, and systems operating for their benefit. Independent third parties' choice of tools grants Anthropic no rights to the work.
+
+This is a source-available license, not an OSI-approved open-source license. Rights already granted under the [previous MIT-licensed versions](https://github.com/Archbishopovo-ux/Copy-Before-You-Do/blob/698767c14a0e90a1676998f36d3b9c1e13f119b6/LICENSE) are unaffected; third-party materials retain their respective licenses.
